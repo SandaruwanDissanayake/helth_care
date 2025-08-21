@@ -1,0 +1,140 @@
+/* Main Colors */
+.root {
+    -primary-color: #3498db;
+    -secondary-color: #2c3e50;
+    -accent-color: #e74c3c;
+    -success-color: #2ecc71;
+    -warning-color: #f39c12;
+    -light-bg: #ecf0f1;
+    -dark-text: #2c3e50;
+    -light-text: #ecf0f1;
+}
+
+/* Header Styles */
+#header {
+    -fx-background-color: -secondary-color;
+}
+
+.header-title {
+    -fx-text-fill: -light-text;
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+}
+
+.datetime-label {
+    -fx-text-fill: -light-text;
+    -fx-font-size: 14px;
+}
+
+.logout-btn {
+    -fx-background-color: -accent-color;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+}
+
+/* Navigation Styles */
+#navigation {
+    -fx-background-color: -secondary-color;
+}
+
+.nav-btn {
+    -fx-background-color: transparent;
+    -fx-text-fill: -light-text;
+    -fx-font-size: 14px;
+    -fx-alignment: CENTER_LEFT;
+    -fx-padding: 10 15;
+}
+
+.nav-btn:hover {
+    -fx-background-color: rgba(255, 255, 255, 0.1);
+}
+
+.dashboard-btn {
+    -fx-background-color: -primary-color;
+}
+
+/* Content Styles */
+.section-title {
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+    -fx-fill: -dark-text;
+}
+
+.summary-card {
+    -fx-background-color: -light-bg;
+    -fx-background-radius: 10;
+    -fx-padding: 20;
+    -fx-spacing: 10;
+    -fx-alignment: CENTER;
+    -fx-pref-width: 200;
+}
+
+.card-title {
+    -fx-font-size: 16px;
+    -fx-fill: -dark-text;
+}
+
+.card-value {
+    -fx-font-size: 32px;
+    -fx-font-weight: bold;
+}
+
+.appointments {
+    -fx-fill: -primary-color;
+}
+
+.doctors {
+    -fx-fill: -success-color;
+}
+
+.payments {
+    -fx-fill: -accent-color;
+}
+
+.section-container {
+    -fx-padding: 20;
+}
+
+/* Table Styles */
+.data-table {
+    -fx-background-color: white;
+    -fx-border-color: #bdc3c7;
+    -fx-border-radius: 5;
+}
+
+.table-column {
+    -fx-alignment: CENTER_LEFT;
+    -fx-font-size: 14px;
+}
+
+/* Status Bar */
+#status-bar {
+    -fx-background-color: -secondary-color;
+}
+
+.status-text {
+    -fx-text-fill: -light-text;
+    -fx-font-size: 12px;
+}
+
+.version-text {
+    -fx-text-fill: -light-text;
+    -fx-font-size: 12px;
+}
+
+/* Buttons */
+.action-button {
+    -fx-background-color: -primary-color;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+}
+
+.search-button {
+    -fx-background-color: -success-color;
+    -fx-text-fill: white;
+}
+
+.secondary-button {
+    -fx-background-color: #bdc3c7;
+    -fx-text-fill: -dark-text;
+}

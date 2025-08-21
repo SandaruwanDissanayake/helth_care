@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<VBox xmlns="http://javafx.com/fxml" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="lk.dp.healthcare.healthcare.controller.AppointmentsController"
+      spacing="20" style="-fx-padding: 20;">
+
+    <HBox spacing="20" alignment="CENTER_LEFT" style="-fx-alignment: center-left;">
+        <Text text="Appointment Management" style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-fill: #2c3e50;"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button onAction="#handleNewAppoiment" text="+ New Appointment"
+                style="-fx-background-color: #3498db; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 8 15 8 15;"/>
+    </HBox>
+
+    <HBox spacing="10" alignment="CENTER_LEFT" style="-fx-alignment: center-left; -fx-padding: 0 0 15 0;">
+        <DatePicker promptText="Select date" style="-fx-pref-width: 150;"/>
+        <ComboBox promptText="Filter by doctor" style="-fx-pref-width: 200;"/>
+        <ComboBox promptText="Filter by status" style="-fx-pref-width: 150;"/>
+        <Button text="Search"
+                style="-fx-background-color: #2ecc71; -fx-text-fill: white; -fx-padding: 8 15 8 15;"/>
+    </HBox>
+
+    <TableView fx:id="tblAppointments" style="-fx-background-color: white; -fx-border-color: #bdc3c7; -fx-border-radius: 5;">
+        <columns>
+            <TableColumn text="Appointment ID" style="-fx-alignment: center-left; -fx-font-size: 14px;" prefWidth="100"/>
+            <TableColumn text="Patient Name" style="-fx-alignment: center-left; -fx-font-size: 14px;" prefWidth="150"/>
+            <TableColumn text="Doctor" style="-fx-alignment: center-left; -fx-font-size: 14px;" prefWidth="150"/>
+            <TableColumn text="Date/Time" style="-fx-alignment: center-left; -fx-font-size: 14px;" prefWidth="120"/>
+            <TableColumn text="Status" style="-fx-alignment: center-left; -fx-font-size: 14px;" prefWidth="100"/>
+            <TableColumn text="Actions" style="-fx-alignment: center-left; -fx-font-size: 14px;" prefWidth="150">
+<!--                <cellFactory>-->
+<!--                    <fx:reference source="actionButtonFactory"/>-->
+<!--                </cellFactory>-->
+            </TableColumn>
+        </columns>
+    </TableView>
+
+    <HBox spacing="10" alignment="CENTER_RIGHT" style="-fx-alignment: center-right;">
+        <Button text="Print Report"
+                style="-fx-background-color: #bdc3c7; -fx-text-fill: #2c3e50; -fx-padding: 8 15 8 15;"/>
+        <Button text="Export Data"
+                style="-fx-background-color: #bdc3c7; -fx-text-fill: #2c3e50; -fx-padding: 8 15 8 15;"/>
+    </HBox>
+</VBox>
