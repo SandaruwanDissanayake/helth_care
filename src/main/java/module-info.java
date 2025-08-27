@@ -3,6 +3,7 @@ module lk.dp.healthcare.healthcare {
     requires javafx.fxml;
     requires org.kordamp.bootstrapfx.core;
     requires java.prefs;
+    requires java.xml;
 
     opens lk.dp.healthcare.healthcare.model to javafx.base;
     opens lk.dp.healthcare.healthcare to javafx.fxml;

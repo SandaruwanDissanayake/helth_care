@@ -123,7 +123,7 @@ public class DashboardController {
 
     @FXML
     private void showPatients() {
-        loadView("/lk/dp/healthcare/view/patients.fxml", "Patients");
+        loadView("/lk/dp/healthcare/healthcare/view/patients.fxml", "Patients");
     }
 
     @FXML

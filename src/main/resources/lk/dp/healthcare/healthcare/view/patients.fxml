@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<VBox xmlns="http://javafx.com/fxml" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="lk.dp.healthcare.healthcare.controller.PatientsController"
+      spacing="20" style="-fx-padding: 20;">
+
+    <!-- Header Section -->
+    <HBox spacing="20" alignment="CENTER_LEFT">
+        <Text text="Patient Management" style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-fill: #2c3e50;"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button text="+ Add Patient"
+                style="-fx-background-color: #3498db; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 8 15 8 15;"
+                onAction="#handleAddPatient"/>
+    </HBox>
+
+    <!-- Search and Filter Section -->
+    <HBox spacing="10" alignment="CENTER_LEFT" style="-fx-padding: 0 0 15 0;">
+        <TextField fx:id="txtSearch" promptText="Search by name or ID" style="-fx-pref-width: 250;"/>
+        <ComboBox fx:id="cmbStatus" promptText="Filter by status" style="-fx-pref-width: 150;"/>
+        <ComboBox fx:id="cmbDoctor" promptText="Filter by doctor" style="-fx-pref-width: 200;"/>
+        <Button text="Search"
+                style="-fx-background-color: #2ecc71; -fx-text-fill: white; -fx-padding: 8 15 8 15;"
+                onAction="#handleSearch"/>
+        <Button text="Clear"
+                style="-fx-background-color: #bdc3c7; -fx-text-fill: #2c3e50; -fx-padding: 8 15 8 15;"
+                onAction="#handleClearFilters"/>
+    </HBox>
+
+    <!-- Patients Table -->
+    <TableView fx:id="tblPatients" style="-fx-background-color: white; -fx-border-color: #bdc3c7; -fx-border-radius: 5;">
+        <columns>
+            <TableColumn text="Patient ID" style="-fx-alignment: center-left;" prefWidth="100"/>
+            <TableColumn text="Full Name" style="-fx-alignment: center-left;" prefWidth="150"/>
+            <TableColumn text="NIC" style="-fx-alignment: center-left;" prefWidth="120"/>
+            <TableColumn text="Phone" style="-fx-alignment: center-left;" prefWidth="120"/>
+            <TableColumn text="Age" style="-fx-alignment: center-left;" prefWidth="80"/>
+            <TableColumn text="Gender" style="-fx-alignment: center-left;" prefWidth="100"/>
+            <TableColumn text="Status" style="-fx-alignment: center-left;" prefWidth="100"/>
+            <TableColumn text="Actions" style="-fx-alignment: center-left;" prefWidth="150">
+<!--                <cellFactory>-->
+<!--                    <fx:reference source="actionButtonFactory"/>-->
+<!--                </cellFactory>-->
+            </TableColumn>
+        </columns>
+        <columnResizePolicy>
+            <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
+        </columnResizePolicy>
+    </TableView>
+
+    <!-- Statistics Section -->
+    <HBox spacing="20" alignment="CENTER" style="-fx-padding: 10; -fx-background-color: #ecf0f1; -fx-background-radius: 10;">
+        <VBox alignment="CENTER" spacing="5" style="-fx-padding: 10;">
+            <Text text="Total Patients" style="-fx-font-size: 14px; -fx-fill: #2c3e50;"/>
+            <Label fx:id="txtTotalPatients" text="0" style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #3498db;"/>
+        </VBox>
+        <VBox alignment="CENTER" spacing="5" style="-fx-padding: 10;">
+            <Text text="Active" style="-fx-font-size: 14px; -fx-fill: #2c3e50;"/>
+
+            <Label fx:id="txtActivePatients" text="0" style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #2ecc71;"/>
+        </VBox>
+        <VBox alignment="CENTER" spacing="5" style="-fx-padding: 10;">
+            <Text text="Inactive" style="-fx-font-size: 14px; -fx-fill: #2c3e50;"/>
+
+
+            <Label fx:id="txtInactivePatients" text="0" style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #e74c3c;"/>
+
+        </VBox>
+    </HBox>
+
+    <!-- Footer Buttons -->
+    <HBox spacing="10" alignment="CENTER_RIGHT">
+        <Button text="Print List"
+                style="-fx-background-color: #bdc3c7; -fx-text-fill: #2c3e50; -fx-padding: 8 15 8 15;"
+                onAction="#handlePrint"/>
+        <Button text="Export Data"
+                style="-fx-background-color: #bdc3c7; -fx-text-fill: #2c3e50; -fx-padding: 8 15 8 15;"
+                onAction="#handleExport"/>
+        <Button text="Refresh"
+                style="-fx-background-color: #3498db; -fx-text-fill: white; -fx-padding: 8 15 8 15;"
+                onAction="#handleRefresh"/>
+    </HBox>
+</VBox>
