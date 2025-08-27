@@ -128,12 +128,12 @@ public class DashboardController {
 
     @FXML
     private void showPayments() {
-        loadView("/lk/dp/healthcare/view/payments.fxml", "Payments");
+        loadView("/lk/dp/healthcare/healthcare/view/payments.fxml", "Payments");
     }
 
     @FXML
     private void showReports() {
-        loadView("/lk/dp/healthcare/view/reports.fxml", "Reports");
+        loadView("/lk/dp/healthcare/healthcare/view/reports.fxml", "Reports");
     }
 
     @FXML
@@ -149,7 +149,9 @@ public class DashboardController {
             contentArea.getChildren().setAll(view);
             lblStatus.setText("Viewing " + viewName);
         } catch (IOException e) {
+            System.out.println(e);
             showError("Failed to load " + viewName + " view: " + e.getMessage());
+
         }
     }
 
