@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<?import javafx.collections.FXCollections?>
+<?import java.lang.String?>
+<GridPane xmlns="http://javafx.com/fxml" xmlns:fx="http://javafx.com/fxml/1"
+          fx:controller="lk.dp.healthcare.healthcare.controller.dialog_box.AppointmentDialogController"
+          hgap="10" vgap="10" style="-fx-padding: 20;">
+
+    <Text text="New Appointment" style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-fill: #2c3e50;"
+          GridPane.columnSpan="2" GridPane.halignment="CENTER">
+        <GridPane.margin>
+            <Insets top="0" right="0" bottom="0" left="15"/>
+        </GridPane.margin>
+    </Text>
+
+
+    <!-- Patient Selection -->
+    <Label text="Patient:" style="-fx-font-weight: bold; -fx-text-fill: #2c3e50;" GridPane.rowIndex="1"/>
+    <ComboBox fx:id="cmbPatients" promptText="Select Patient" style="-fx-pref-width: 250;" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+    <!-- Doctor Selection -->
+    <Label text="Doctor:" style="-fx-font-weight: bold; -fx-text-fill: #2c3e50;" GridPane.rowIndex="2"/>
+    <ComboBox fx:id="cmbDoctors" promptText="Select Doctor" style="-fx-pref-width: 250;" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+    <!-- Appointment Date -->
+    <Label text="Date:" style="-fx-font-weight: bold; -fx-text-fill: #2c3e50;" GridPane.rowIndex="3"/>
+    <DatePicker fx:id="dpAppointmentDate" style="-fx-pref-width: 250;" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+
+    <!-- Time Slot -->
+    <Label text="Time:" style="-fx-font-weight: bold; -fx-text-fill: #2c3e50;" GridPane.rowIndex="4"/>
+    <ComboBox fx:id="cmbTimeSlots" promptText="Select Time" style="-fx-pref-width: 250;" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+
+    <!-- Appointment Type -->
+    <Label text="Type:" style="-fx-font-weight: bold; -fx-text-fill: #2c3e50;" GridPane.rowIndex="5"/>
+    <ComboBox fx:id="cmbAppointmentType" promptText="Select Type" style="-fx-pref-width: 250;" GridPane.rowIndex="5" GridPane.columnIndex="1">
+        <items>
+            <FXCollections fx:factory="observableArrayList">
+                <String fx:value="General Consultation"/>
+                <String fx:value="Follow-up"/>
+                <String fx:value="Emergency"/>
+                <String fx:value="Routine Checkup"/>
+                <String fx:value="Specialist Consultation"/>
+            </FXCollections>
+        </items>
+    </ComboBox>
+
+    <!-- Reason for Visit -->
+    <Label text="Reason:" style="-fx-font-weight: bold; -fx-text-fill: #2c3e50;" GridPane.rowIndex="6"/>
+    <TextArea fx:id="txtReason" promptText="Enter reason for visit" style="-fx-pref-width: 250; -fx-pref-height: 80;"
+              GridPane.rowIndex="6" GridPane.columnIndex="1"/>
+
+    <!-- Status -->
+    <Label text="Status:" style="-fx-font-weight: bold; -fx-text-fill: #2c3e50;" GridPane.rowIndex="7"/>
+    <ComboBox fx:id="cmbStatus" promptText="Select Status" style="-fx-pref-width: 250;" GridPane.rowIndex="7" GridPane.columnIndex="1">
+        <items>
+            <FXCollections fx:factory="observableArrayList">
+                <String fx:value="Scheduled"/>
+                <String fx:value="Confirmed"/>
+                <String fx:value="Completed"/>
+                <String fx:value="Cancelled"/>
+            </FXCollections>
+        </items>
+    </ComboBox>
+
+    <!-- Buttons -->
+    <HBox spacing="10" alignment="CENTER_RIGHT" GridPane.columnSpan="2" GridPane.rowIndex="8" GridPane.halignment="RIGHT">
+        <GridPane.margin>
+            <Insets top="20" right="15" bottom="0" left="0"/>
+        </GridPane.margin>
+        <Button text="Cancel" style="-fx-background-color: #e74c3c; -fx-text-fill: white; -fx-padding: 8 15 8 15;"
+                onAction="#handleCancel"/>
+        <Button text="Save" style="-fx-background-color: #2ecc71; -fx-text-fill: white; -fx-padding: 8 15 8 15;"
+                onAction="#handleSave"/>
+    </HBox>
+
+</GridPane>

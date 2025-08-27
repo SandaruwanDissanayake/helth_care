@@ -8,5 +8,6 @@ module lk.dp.healthcare.healthcare {
     opens lk.dp.healthcare.healthcare.model to javafx.base;
     opens lk.dp.healthcare.healthcare to javafx.fxml;
     opens lk.dp.healthcare.healthcare.controller to javafx.fxml;
+    opens lk.dp.healthcare.healthcare.controller.dialog_box to javafx.fxml;
     exports lk.dp.healthcare.healthcare;
 }

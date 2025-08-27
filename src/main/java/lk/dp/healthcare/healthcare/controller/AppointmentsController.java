@@ -1,21 +1,76 @@
 package lk.dp.healthcare.healthcare.controller;
 
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
 import javafx.scene.control.*;
 import javafx.scene.layout.HBox;
+import javafx.stage.Modality;
+import javafx.stage.Stage;
 import javafx.util.Callback;
+import lk.dp.healthcare.healthcare.controller.dialog_box.AppointmentDialogController;
+import lk.dp.healthcare.healthcare.model.Appointment;
+
+
+import java.io.IOException;
 
 public class AppointmentsController {
 
     @FXML private TableView<Appointment> tblAppointments;
 
-    @FXML private void handleNewAppoiment(){
-        String appoimentId="1";
-        String appoimentName="appoiment 1";
-        String appoimentDate="2002.10.12";
+    @FXML
+    private void handleNewAppointment() {
+        try {
+            // Load the dialog FXML
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/lk/dp/healthcare/healthcare/view/dialog-box/add-new-appoinment.fxml"));
+            Parent root = loader.load();
 
+            // Create the dialog stage
+            Stage dialogStage = new Stage();
+            dialogStage.setTitle("New Appointment");
+            dialogStage.initModality(Modality.WINDOW_MODAL);
+            dialogStage.initOwner(tblAppointments.getScene().getWindow());
 
+            Scene scene = new Scene(root);
+            dialogStage.setScene(scene);
 
+            // Set the controller reference
+            AppointmentDialogController controller = loader.getController();
+            controller.setDialogStage(dialogStage);
+
+            // Show the dialog and wait for response
+            dialogStage.showAndWait();
+
+            if (controller.isSaveClicked()) {
+                Appointment newAppointment = controller.getAppointmentData();
+                // Save the new appointment to database
+                saveAppointment(newAppointment);
+                // Refresh the table
+                loadAppointments();
+
+                showAlert("Success", "Appointment created successfully!");
+            }
+
+        } catch (IOException e) {
+            e.printStackTrace();
+            showAlert("Error", "Failed to load appointment dialog: " + e.getMessage());
+        }
+    }
+
+    private void saveAppointment(Appointment appointment) {
+        // TODO: Implement actual save to database
+        System.out.println("Saving appointment: " + appointment.getPatientName() +
+                " with " + appointment.getDoctorName() +
+                " on " + appointment.getAppointmentDate());
+    }
+
+    private void showAlert(String title, String message) {
+        Alert alert = new Alert(Alert.AlertType.INFORMATION);
+        alert.setTitle(title);
+        alert.setHeaderText(null);
+        alert.setContentText(message);
+        alert.showAndWait();
     }
 
     // For action buttons in table
@@ -98,14 +153,5 @@ public class AppointmentsController {
         });
     }
 
-    // Sample Appointment class - replace with your actual model
-    public static class Appointment {
-        private String id;
-        private String patientName;
-        private String doctor;
-        private String dateTime;
-        private String status;
 
-        // Add constructor, getters and setters
-    }
 }
