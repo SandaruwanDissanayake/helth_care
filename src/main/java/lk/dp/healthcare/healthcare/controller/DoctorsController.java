@@ -3,11 +3,19 @@ package lk.dp.healthcare.healthcare.controller;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
 import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.layout.HBox;
+import javafx.stage.Modality;
+import javafx.stage.Stage;
 import javafx.util.Callback;
+import lk.dp.healthcare.healthcare.controller.dialog_box.AddDoctorDialogController;
 import lk.dp.healthcare.healthcare.model.Doctor;
+
+import java.io.IOException;
 
 public class DoctorsController {
 
@@ -29,8 +37,8 @@ public class DoctorsController {
     }
 
     private void setupTableColumns() {
-        tblDoctors.getColumns().get(0).setCellValueFactory(new PropertyValueFactory<>("id"));
-        tblDoctors.getColumns().get(1).setCellValueFactory(new PropertyValueFactory<>("name"));
+        tblDoctors.getColumns().get(0).setCellValueFactory(new PropertyValueFactory<>("doctorId"));
+        tblDoctors.getColumns().get(1).setCellValueFactory(new PropertyValueFactory<>("fullName"));
         tblDoctors.getColumns().get(2).setCellValueFactory(new PropertyValueFactory<>("specialization"));
         tblDoctors.getColumns().get(3).setCellValueFactory(new PropertyValueFactory<>("contact"));
         tblDoctors.getColumns().get(4).setCellValueFactory(new PropertyValueFactory<>("availability"));
@@ -87,18 +95,76 @@ public class DoctorsController {
     private void loadDoctors() {
         // TODO: Replace with actual data loading from database/service
         doctorsList = FXCollections.observableArrayList(
-                new Doctor("D001", "Dr. Smith", "Cardiology", "0771234567", "Weekdays"),
-                new Doctor("D002", "Dr. Johnson", "Neurology", "0777654321", "Weekends"),
-                new Doctor("D003", "Dr. Williams", "Pediatrics", "0771122334", "Weekdays")
+                new Doctor("D001", "Dr. John Smith", "Cardiology", "0771234567",
+                        "john.smith@hospital.com", "MBBS, MD", 15,
+                        "Weekdays", 5000.00, "Active"),
+
+                new Doctor("D002", "Dr. Emily Johnson", "Neurology", "0777654321",
+                        "emily.johnson@hospital.com", "MBBS, DM", 12,
+                        "Weekends", 6000.00, "Active"),
+
+                new Doctor("D003", "Dr. Michael Williams", "Pediatrics", "0771122334",
+                        "michael.williams@hospital.com", "MBBS, DCH", 10,
+                        "Weekdays", 4500.00, "On Leave")
         );
+
         tblDoctors.setItems(doctorsList);
     }
 
+
     @FXML
     private void handleAddDoctor() {
-        // Open add doctor dialog
-        System.out.println("Add doctor clicked");
-        // Implement dialog to add new doctor
+        try {
+            // Load the dialog FXML
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/lk/dp/healthcare/healthcare/view/dialog-box/add-doctor-dialog.fxml"));
+            Parent root = loader.load();
+
+            // Create the dialog stage
+            Stage dialogStage = new Stage();
+            dialogStage.setTitle("Add New Doctor");
+            dialogStage.initModality(Modality.WINDOW_MODAL);
+            dialogStage.initOwner(tblDoctors.getScene().getWindow());
+
+            Scene scene = new Scene(root);
+            dialogStage.setScene(scene);
+
+            // Set the controller reference
+            AddDoctorDialogController controller = loader.getController();
+            controller.setDialogStage(dialogStage);
+
+            // Show the dialog and wait for response
+            dialogStage.showAndWait();
+
+            if (controller.isSaveClicked()) {
+                Doctor newDoctor = controller.getDoctorData();
+                // Save the new doctor to database
+                saveDoctor(newDoctor);
+                // Refresh the table
+                loadDoctors();
+
+                showAlert("Success", "Doctor added successfully!");
+            }
+
+        } catch (IOException e) {
+            e.printStackTrace();
+            showAlert("Error", "Failed to load doctor dialog: " + e.getMessage());
+        }
+    }
+
+    private void saveDoctor(Doctor doctor) {
+        // TODO: Implement actual save to database
+        System.out.println("Saving doctor: " + doctor.getFullName() +
+                " (" + doctor.getSpecialization() + ")");
+        // Add to the observable list for immediate UI update
+        doctorsList.add(doctor);
+    }
+
+    private void showAlert(String title, String message) {
+        Alert alert = new Alert(Alert.AlertType.INFORMATION);
+        alert.setTitle(title);
+        alert.setHeaderText(null);
+        alert.setContentText(message);
+        alert.showAndWait();
     }
 
     @FXML
@@ -114,7 +180,7 @@ public class DoctorsController {
         ObservableList<Doctor> filteredList = FXCollections.observableArrayList();
         for (Doctor doctor : doctorsList) {
             boolean matchesSearch = searchTerm == null || searchTerm.isEmpty() ||
-                    doctor.getName().toLowerCase().contains(searchTerm);
+                    doctor.getFullName().toLowerCase().contains(searchTerm);
             boolean matchesSpecialization = specialization == null ||
                     specialization.equals(doctor.getSpecialization());
 
@@ -154,7 +220,7 @@ public class DoctorsController {
         Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
         alert.setTitle("Confirm Deletion");
         alert.setHeaderText("Delete Doctor");
-        alert.setContentText("Are you sure you want to delete " + doctor.getName() + "?");
+        alert.setContentText("Are you sure you want to delete " + doctor.getFullName() + "?");
 
         alert.showAndWait().ifPresent(response -> {
             if (response == ButtonType.OK) {
