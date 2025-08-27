@@ -6,14 +6,17 @@ import javafx.animation.Timeline;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
+import javafx.scene.Scene;
 import javafx.scene.control.*;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 import javafx.scene.text.Text;
+import javafx.stage.Stage;
 import javafx.util.Duration;
 import java.io.IOException;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
+import java.util.Optional;
 
 public class DashboardController {
 
@@ -36,6 +39,8 @@ public class DashboardController {
     // Status Bar
     @FXML private Label lblStatus;
 
+    private String currentUsername;
+
     // Initialize the dashboard when loaded
     @FXML
     public void initialize() {
@@ -43,7 +48,31 @@ public class DashboardController {
         loadDashboardData();
         setupTableColumns();
     }
+    // Add this method to receive user data from LoginController
+    public void initializeUserData(String username) {
+        this.currentUsername = username;
+        updateUIWithUserData();
+    }
 
+    private void updateUIWithUserData() {
+//        if (lblWelcome != null) {
+//            lblWelcome.setText("Welcome, " + currentUsername + "!");
+//        }
+//        if (lblUserInfo != null) {
+//            lblUserInfo.setText("Logged in as: " + currentUsername);
+//        }
+
+        System.out.println("User data initialized: " + currentUsername);
+
+        // You can customize the dashboard based on user role/permissions
+        if ("admin".equals(currentUsername)) {
+            // Enable admin features
+            System.out.println("Admin privileges enabled");
+        } else {
+            // Disable or hide admin features
+            System.out.println("Standard user privileges");
+        }
+    }
     // Set up automatic date/time updates
     private void initializeDateTime() {
         updateDateTime();
@@ -132,14 +161,41 @@ public class DashboardController {
         alert.setHeaderText("Are you sure you want to logout?");
         alert.setContentText("Any unsaved changes will be lost.");
 
-        alert.showAndWait().ifPresent(response -> {
-            if (response == ButtonType.OK) {
-                // In a real application, you would navigate to the login screen
-                lblStatus.setText("Logged out successfully");
-                System.out.println("User logged out"); // Replace with actual logout logic
-            }
-        });
+        Optional<ButtonType> result = alert.showAndWait();
+        if (result.isPresent() && result.get() == ButtonType.OK) {
+            performLogout();
+        }
     }
+
+    private void performLogout() {
+        try {
+            // Get the current stage from any scene component
+            Stage currentStage = (Stage) lblStatus.getScene().getWindow();
+
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/lk/dp/healthcare/healthcare/view/login.fxml"));
+            Parent root = loader.load();
+
+            Scene scene = new Scene(root);
+            currentStage.setScene(scene);
+            currentStage.setTitle("Healthcare Login");
+            currentStage.centerOnScreen();
+
+            System.out.println("User '" + currentUsername + "' logged out successfully");
+
+        } catch (IOException e) {
+            showErrorAlert("Logout Error", "Failed to load login screen: " + e.getMessage());
+            e.printStackTrace();
+        }
+    }
+    private void showErrorAlert(String title, String message) {
+        Alert alert = new Alert(Alert.AlertType.ERROR);
+        alert.setTitle(title);
+        alert.setHeaderText(null);
+        alert.setContentText(message);
+        alert.showAndWait();
+    }
+
+
 
     // Error handling
     private void showError(String message) {

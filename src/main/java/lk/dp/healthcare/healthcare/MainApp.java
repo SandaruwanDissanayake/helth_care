@@ -10,7 +10,7 @@ public class MainApp extends Application {
     @Override
     public void start(Stage primaryStage) throws Exception {
         // Load the dashboard FXML
-        FXMLLoader loader = new FXMLLoader(getClass().getResource("/lk/dp/healthcare/healthcare/view/dashboard.fxml"));
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("/lk/dp/healthcare/healthcare/view/login.fxml"));
         Parent root = loader.load();
 
         // Set up the scene
@@ -19,8 +19,7 @@ public class MainApp extends Application {
         // Configure the stage
         primaryStage.setTitle("Healthcare Channeling Center");
         primaryStage.setScene(scene);
-        primaryStage.setMinWidth(1000);
-        primaryStage.setMinHeight(700);
+
         primaryStage.show();
     }
 

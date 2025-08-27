@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<VBox xmlns="http://javafx.com/fxml" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="lk.dp.healthcare.healthcare.controller.LoginController"
+      alignment="CENTER" spacing="20"
+      prefWidth="500" prefHeight="600" minWidth="450" minHeight="550"
+      style="-fx-background-color: linear-gradient(to bottom, #3498db, #2c3e50); -fx-padding: 40;">
+
+    <!-- Login Card Container -->
+    <VBox alignment="CENTER" spacing="25"
+          style="-fx-background-color: white; -fx-background-radius: 15; -fx-padding: 40; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.3), 15, 0, 0, 5);"
+          prefWidth="400" maxWidth="400">
+
+        <!-- Header Section -->
+        <VBox alignment="CENTER" spacing="10">
+            <Text text="Healthcare Channeling Center"
+                  style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-fill: #2c3e50;"/>
+            <Text text="Please sign in to continue"
+                  style="-fx-font-size: 14px; -fx-fill: #7f8c8d;"/>
+        </VBox>
+
+        <!-- Login Form -->
+        <VBox alignment="CENTER" spacing="15" prefWidth="300">
+
+            <!-- Username Field -->
+            <VBox spacing="5" prefWidth="300">
+                <Label text="Username" style="-fx-font-size: 12px; -fx-text-fill: #2c3e50; -fx-font-weight: bold;"/>
+                <TextField fx:id="txtUsername" promptText="Enter your username"
+                           style="-fx-pref-height: 40; -fx-pref-width: 300; -fx-background-radius: 5; -fx-border-color: #bdc3c7; -fx-border-radius: 5;"/>
+            </VBox>
+
+            <!-- Password Field -->
+            <VBox spacing="5" prefWidth="300">
+                <Label text="Password" style="-fx-font-size: 12px; -fx-text-fill: #2c3e50; -fx-font-weight: bold;"/>
+                <PasswordField fx:id="txtPassword" promptText="Enter your password"
+                               style="-fx-pref-height: 40; -fx-pref-width: 300; -fx-background-radius: 5; -fx-border-color: #bdc3c7; -fx-border-radius: 5;"/>
+            </VBox>
+
+            <!-- Remember Me & Forgot Password -->
+            <HBox spacing="10" alignment="CENTER_LEFT" prefWidth="300">
+                <CheckBox fx:id="chkRemember" text="Remember me"
+                          style="-fx-text-fill: #2c3e50;"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button text="Forgot Password?"
+                        style="-fx-background-color: transparent; -fx-text-fill: #3498db; -fx-underline: true; -fx-padding: 0;"/>
+            </HBox>
+
+            <!-- Login Button -->
+            <Button fx:id="btnLogin" text="Sign In"
+                    style="-fx-background-color: #3498db; -fx-text-fill: white; -fx-font-weight: bold; -fx-pref-width: 300; -fx-pref-height: 45; -fx-background-radius: 5;"
+                    onAction="#handleLogin"/>
+
+            <!-- Error Message -->
+            <Label fx:id="lblError" style="-fx-text-fill: #e74c3c; -fx-font-size: 12px;" visible="false" prefWidth="300"/>
+
+        </VBox>
+
+        <!-- Footer -->
+        <HBox spacing="5" alignment="CENTER">
+            <Text text="Don't have an account?" style="-fx-fill: #7f8c8d;"/>
+            <Button text="Contact Administrator"
+                    style="-fx-background-color: transparent; -fx-text-fill: #3498db; -fx-underline: true; -fx-padding: 0;"/>
+        </HBox>
+    </VBox>
+
+    <!-- Version Info -->
+    <Text text="Healthcare System v1.0" style="-fx-fill: rgba(255,255,255,0.7); -fx-font-size: 12px;"/>
+</VBox>

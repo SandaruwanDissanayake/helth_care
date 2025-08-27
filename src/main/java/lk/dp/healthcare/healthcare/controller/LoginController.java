@@ -1,0 +1,164 @@
+package lk.dp.healthcare.healthcare.controller;
+
+import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
+import javafx.scene.control.*;
+import javafx.stage.Stage;
+import lk.dp.healthcare.healthcare.model.AuthUser;
+
+import java.io.*;
+import java.util.prefs.Preferences;
+
+public class LoginController {
+
+    @FXML private TextField txtUsername;
+    @FXML private PasswordField txtPassword;
+    @FXML private CheckBox chkRemember;
+    @FXML private Button btnLogin;
+    @FXML private Label lblError;
+
+    private static final String CREDENTIALS_FILE = "user_credentials.ser";
+    private static final String PREFS_NODE = "lk.dp.healthcare.healthcare";
+    private static final String REMEMBER_ME_KEY = "rememberMe";
+    private static final String USERNAME_KEY = "username";
+
+    @FXML
+    public void initialize() {
+        // Load saved credentials if "Remember me" was checked previously
+        loadSavedCredentials();
+    }
+
+    @FXML
+    private void handleLogin() {
+        String username = txtUsername.getText().trim();
+        String password = txtPassword.getText().trim();
+
+        // Basic validation
+        if (username.isEmpty() || password.isEmpty()) {
+            showError("Please enter both username and password");
+            return;
+        }
+
+        // Authentication logic
+        if (authenticate(username, password)) {
+            // Save credentials if "Remember me" is checked
+            if (chkRemember.isSelected()) {
+                saveCredentials(username, password);
+            } else {
+                clearSavedCredentials();
+            }
+
+            // Navigate to main dashboard with user data
+            navigateToDashboard(username);
+        } else {
+            showError("Invalid username or password");
+        }
+    }
+
+    private boolean authenticate(String username, String password) {
+        // Replace with your actual authentication logic
+        // This could connect to a database, API, etc.
+        return "admin".equals(username) && "admin123".equals(password);
+    }
+
+    private void navigateToDashboard(String username) {
+        try {
+            Stage currentStage = (Stage) btnLogin.getScene().getWindow();
+
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/lk/dp/healthcare/healthcare/view/dashboard.fxml"));
+            Parent root = loader.load();
+
+            // Get the dashboard controller and pass user data
+            DashboardController dashboardController = loader.getController();
+            dashboardController.initializeUserData(username);
+
+            Scene scene = new Scene(root);
+            currentStage.setScene(scene);
+            currentStage.setTitle("Healthcare Dashboard - Welcome " + username);
+            currentStage.centerOnScreen();
+
+        } catch (IOException e) {
+            showError("Failed to load dashboard: " + e.getMessage());
+            e.printStackTrace();
+        }
+    }
+
+    private void loadSavedCredentials() {
+        Preferences prefs = Preferences.userRoot().node(PREFS_NODE);
+        boolean rememberMe = prefs.getBoolean(REMEMBER_ME_KEY, false);
+
+        if (rememberMe) {
+            String username = prefs.get(USERNAME_KEY, "");
+            txtUsername.setText(username);
+            chkRemember.setSelected(true);
+
+            // For security, we don't auto-fill password, but we could load from secure storage
+            // txtPassword.setText(loadPasswordFromSecureStorage());
+        }
+    }
+
+    private boolean saveCredentials(String username, String password) {
+        try {
+            // Save to Java Preferences (for simple storage)
+            Preferences prefs = Preferences.userRoot().node(PREFS_NODE);
+            prefs.putBoolean(REMEMBER_ME_KEY, true);
+            prefs.put(USERNAME_KEY, username);
+
+            // For more secure storage, you could encrypt the password
+            // prefs.put(PASSWORD_KEY, encryptPassword(password));
+
+            // Alternatively, save to serialized file (less secure)
+            AuthUser authUser = new AuthUser(generateUserId(), username, password);
+            authUser.setRememberMe(true);
+
+            try (ObjectOutputStream oos = new ObjectOutputStream(
+                    new FileOutputStream(CREDENTIALS_FILE))) {
+                oos.writeObject(authUser);
+            }
+
+            return true;
+
+        } catch (Exception e) {
+            System.err.println("Failed to save credentials: " + e.getMessage());
+            return false;
+        }
+    }
+
+    private void clearSavedCredentials() {
+        try {
+            // Clear preferences
+            Preferences prefs = Preferences.userRoot().node(PREFS_NODE);
+            prefs.remove(REMEMBER_ME_KEY);
+            prefs.remove(USERNAME_KEY);
+
+            // Delete credentials file
+            File file = new File(CREDENTIALS_FILE);
+            if (file.exists()) {
+                file.delete();
+            }
+
+        } catch (Exception e) {
+            System.err.println("Failed to clear credentials: " + e.getMessage());
+        }
+    }
+
+    private String generateUserId() {
+        return "user_" + System.currentTimeMillis();
+    }
+
+    private void showError(String message) {
+        lblError.setText(message);
+        lblError.setVisible(true);
+    }
+
+    @FXML
+    private void handleForgotPassword() {
+        Alert alert = new Alert(Alert.AlertType.INFORMATION);
+        alert.setTitle("Forgot Password");
+        alert.setHeaderText("Contact Administrator");
+        alert.setContentText("Please contact your system administrator to reset your password.");
+        alert.showAndWait();
+    }
+}
