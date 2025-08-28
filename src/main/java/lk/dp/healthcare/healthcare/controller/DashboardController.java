@@ -40,6 +40,7 @@ public class DashboardController {
     @FXML private Label lblStatus;
 
     private String currentUsername;
+    private String currentUserRole;
 
     // Initialize the dashboard when loaded
     @FXML
@@ -49,8 +50,9 @@ public class DashboardController {
         setupTableColumns();
     }
     // Add this method to receive user data from LoginController
-    public void initializeUserData(String username) {
+    public void initializeUserData(String username,String role) {
         this.currentUsername = username;
+        this.currentUserRole = role;
         updateUIWithUserData();
     }
 
@@ -63,6 +65,7 @@ public class DashboardController {
 //        }
 
         System.out.println("User data initialized: " + currentUsername);
+        System.out.println("User role: " + currentUserRole);
 
         // You can customize the dashboard based on user role/permissions
         if ("admin".equals(currentUsername)) {
@@ -207,5 +210,13 @@ public class DashboardController {
         alert.setContentText(message);
         alert.showAndWait();
         lblStatus.setText("Error: " + message);
+    }
+
+    public String getCurrentUserRole() {
+        return currentUserRole;
+    }
+
+    public void setCurrentUserRole(String currentUserRole) {
+        this.currentUserRole = currentUserRole;
     }
 }

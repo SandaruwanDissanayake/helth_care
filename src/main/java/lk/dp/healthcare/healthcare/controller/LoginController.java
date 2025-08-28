@@ -6,9 +6,14 @@ import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.*;
 import javafx.stage.Stage;
+import lk.dp.healthcare.healthcare.database.DatabaseConnection;
 import lk.dp.healthcare.healthcare.model.AuthUser;
 
 import java.io.*;
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
 import java.util.prefs.Preferences;
 
 public class LoginController {
@@ -35,35 +40,58 @@ public class LoginController {
         String username = txtUsername.getText().trim();
         String password = txtPassword.getText().trim();
 
-        // Basic validation
         if (username.isEmpty() || password.isEmpty()) {
             showError("Please enter both username and password");
             return;
         }
 
-        // Authentication logic
-        if (authenticate(username, password)) {
-            // Save credentials if "Remember me" is checked
-            if (chkRemember.isSelected()) {
-                saveCredentials(username, password);
+
+
+        String sql = "SELECT * FROM users WHERE email = ? AND password = ?";
+
+        try (Connection conn = DatabaseConnection.getConnection();
+             PreparedStatement stmt = conn.prepareStatement(sql)) {
+
+            stmt.setString(1, username);
+            stmt.setString(2, password);
+
+            ResultSet rs = stmt.executeQuery();
+
+            if (rs.next()) {
+                // Login successful
+                System.out.println("Login successful! Welcome " + rs.getString("email"));
+
+                String dbRole=rs.getString("role");
+                String dbEmail=rs.getString("email");
+                // TODO: redirect to dashboard scene
+                navigateToDashboard(dbEmail,dbRole);
+
+                //        if (authenticate(username, password)) {
+//            // Save credentials if "Remember me" is checked
+//            if (chkRemember.isSelected()) {
+//                saveCredentials(username, password);
+//            } else {
+//                clearSavedCredentials();
+//            }
+//
+//            // Navigate to main dashboard with user data
+//            navigateToDashboard(username);
+//        } else {
+//            showError("Invalid username or password");
+//        }
+
+
             } else {
-                clearSavedCredentials();
+                // Login failed
+                System.out.println("Invalid username or password.");
             }
 
-            // Navigate to main dashboard with user data
-            navigateToDashboard(username);
-        } else {
-            showError("Invalid username or password");
+        } catch (SQLException e) {
+            e.printStackTrace();
         }
-    }
 
-    private boolean authenticate(String username, String password) {
-        // Replace with your actual authentication logic
-        // This could connect to a database, API, etc.
-        return "admin".equals(username) && "admin123".equals(password);
     }
-
-    private void navigateToDashboard(String username) {
+    private void navigateToDashboard(String username,String role) {
         try {
             Stage currentStage = (Stage) btnLogin.getScene().getWindow();
 
@@ -72,7 +100,7 @@ public class LoginController {
 
             // Get the dashboard controller and pass user data
             DashboardController dashboardController = loader.getController();
-            dashboardController.initializeUserData(username);
+            dashboardController.initializeUserData(username,role);
 
             Scene scene = new Scene(root);
             currentStage.setScene(scene);
