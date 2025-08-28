@@ -8,6 +8,8 @@ import javafx.scene.control.*;
 import javafx.stage.Stage;
 import lk.dp.healthcare.healthcare.database.DatabaseConnection;
 import lk.dp.healthcare.healthcare.model.AuthUser;
+import lk.dp.healthcare.healthcare.security.Role;
+import lk.dp.healthcare.healthcare.security.SessionContext;
 
 import java.io.*;
 import java.sql.Connection;
@@ -94,6 +96,8 @@ public class LoginController {
     private void navigateToDashboard(String username,String role) {
         try {
             Stage currentStage = (Stage) btnLogin.getScene().getWindow();
+
+            SessionContext.init(username, Role.valueOf(role.toUpperCase()));
 
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/lk/dp/healthcare/healthcare/view/dashboard.fxml"));
             Parent root = loader.load();

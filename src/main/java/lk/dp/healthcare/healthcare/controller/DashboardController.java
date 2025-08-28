@@ -1,18 +1,17 @@
 package lk.dp.healthcare.healthcare.controller;
 
-import javafx.animation.Animation;
-import javafx.animation.KeyFrame;
-import javafx.animation.Timeline;
+import javafx.animation.*;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
-import javafx.scene.Scene;
 import javafx.scene.control.*;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 import javafx.scene.text.Text;
 import javafx.stage.Stage;
 import javafx.util.Duration;
+import lk.dp.healthcare.healthcare.security.*;
+
 import java.io.IOException;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
@@ -20,203 +19,134 @@ import java.util.Optional;
 
 public class DashboardController {
 
-    // Header Components
+    // Header
     @FXML private Label lblDateTime;
     @FXML private Button btnLogout;
 
-    // Navigation Menu - No direct references needed as we handle via onAction
+    // Nav (add these fx:id in FXML)
+    @FXML private Button navDashboard, navAppointments, navDoctors, navPatients, navPayments, navReports, navSettings;
 
-    // Content Area
+    // Content
     @FXML private StackPane contentArea;
     @FXML private VBox dashboardView;
 
-    // Dashboard View Components
-    @FXML private Text txtTodayAppointments;
-    @FXML private Text txtAvailableDoctors;
-    @FXML private Text txtPendingPayments;
+    // Dashboard stats
+    @FXML private Text txtTodayAppointments, txtAvailableDoctors, txtPendingPayments;
     @FXML private TableView<?> tblRecentAppointments;
 
-    // Status Bar
+    // Status
     @FXML private Label lblStatus;
 
-    private String currentUsername;
-    private String currentUserRole;
-
-    // Initialize the dashboard when loaded
     @FXML
     public void initialize() {
         initializeDateTime();
         loadDashboardData();
         setupTableColumns();
-    }
-    // Add this method to receive user data from LoginController
-    public void initializeUserData(String username,String role) {
-        this.currentUsername = username;
-        this.currentUserRole = role;
-        updateUIWithUserData();
+        // If SessionContext was already set by LoginController, apply RBAC
+        applyRbac();
     }
 
-    private void updateUIWithUserData() {
-//        if (lblWelcome != null) {
-//            lblWelcome.setText("Welcome, " + currentUsername + "!");
-//        }
-//        if (lblUserInfo != null) {
-//            lblUserInfo.setText("Logged in as: " + currentUsername);
-//        }
+    // Called by LoginController after successful login
+    public void initializeUserData(String username, String role) {
+        Role r = Role.valueOf(role.toUpperCase());
+        SessionContext.init(username, r);
+        applyRbac();
+        System.out.println("User: " + username + " | Role: " + r);
+    }
 
-        System.out.println("User data initialized: " + currentUsername);
-        System.out.println("User role: " + currentUserRole);
+    private void applyRbac() {
+        if (navDashboard != null)   navDashboard.setDisable(!SessionContext.has(Permission.VIEW_DASHBOARD));
+        if (navAppointments != null) navAppointments.setDisable(!SessionContext.has(Permission.VIEW_APPOINTMENTS));
+        if (navDoctors != null)     navDoctors.setDisable(!SessionContext.has(Permission.VIEW_DOCTORS));
+        if (navPatients != null)    navPatients.setDisable(!SessionContext.has(Permission.VIEW_PATIENTS));
+        if (navPayments != null)    navPayments.setDisable(!SessionContext.has(Permission.VIEW_PAYMENTS));
+        if (navReports != null)     navReports.setDisable(!SessionContext.has(Permission.VIEW_REPORTS));
+        if (navSettings != null)    navSettings.setDisable(!SessionContext.has(Permission.VIEW_SETTINGS));
+    }
 
-        // You can customize the dashboard based on user role/permissions
-        if ("admin".equals(currentUsername)) {
-            // Enable admin features
-            System.out.println("Admin privileges enabled");
-        } else {
-            // Disable or hide admin features
-            System.out.println("Standard user privileges");
+    private boolean guard(Permission p) {
+        if (!SessionContext.has(p)) {
+            showError("You don't have permission to perform this action.");
+            return false;
         }
-    }
-    // Set up automatic date/time updates
-    private void initializeDateTime() {
-        updateDateTime();
-        Timeline timeline = new Timeline(
-                new KeyFrame(Duration.seconds(60), e -> updateDateTime())
-        );
-        timeline.setCycleCount(Animation.INDEFINITE);
-        timeline.play();
+        return true;
     }
 
-    private void updateDateTime() {
-        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm");
-        lblDateTime.setText(LocalDateTime.now().format(formatter));
-    }
-
-    // Load sample data (replace with your actual data loading logic)
-    private void loadDashboardData() {
-        // In a real application, you would fetch this data from a service
-        txtTodayAppointments.setText("25");
-        txtAvailableDoctors.setText("12");
-        txtPendingPayments.setText("5");
-
-        // Sample status message
-        lblStatus.setText("Dashboard data loaded successfully");
-    }
-
-    // Configure table columns (if needed)
-    private void setupTableColumns() {
-        // You can customize column behavior here if needed
-    }
-
-    // Navigation Methods
-    @FXML
-    private void showDashboard() {
+    // Navigation
+    @FXML private void showDashboard() {
+        if (!guard(Permission.VIEW_DASHBOARD)) return;
         contentArea.getChildren().setAll(dashboardView);
         lblStatus.setText("Viewing Dashboard");
     }
 
-    @FXML
-    private void showAppointments() {
+    @FXML private void showAppointments() {
+        if (!guard(Permission.VIEW_APPOINTMENTS)) return;
         loadView("/lk/dp/healthcare/healthcare/view/appointments.fxml", "Appointments");
     }
 
-    @FXML
-    private void showDoctors() {
+    @FXML private void showDoctors() {
+        if (!guard(Permission.VIEW_DOCTORS)) return;
         loadView("/lk/dp/healthcare/healthcare/view/doctors.fxml", "Doctors");
     }
 
-    @FXML
-    private void showPatients() {
+    @FXML private void showPatients() {
+        if (!guard(Permission.VIEW_PATIENTS)) return;
         loadView("/lk/dp/healthcare/healthcare/view/patients.fxml", "Patients");
     }
 
-    @FXML
-    private void showPayments() {
+    @FXML private void showPayments() {
+        if (!guard(Permission.VIEW_PAYMENTS)) return;
         loadView("/lk/dp/healthcare/healthcare/view/payments.fxml", "Payments");
     }
 
-    @FXML
-    private void showReports() {
+    @FXML private void showReports() {
+        if (!guard(Permission.VIEW_REPORTS)) return;
         loadView("/lk/dp/healthcare/healthcare/view/reports.fxml", "Reports");
     }
 
-    @FXML
-    private void showSettings() {
+    @FXML private void showSettings() {
+        if (!guard(Permission.VIEW_SETTINGS)) return;
         loadView("/lk/dp/healthcare/view/settings.fxml", "Settings");
     }
 
-    // Helper method to load views
+    // ... keep the rest of your methods (loadView, logout, date/time, etc.)
+    private void initializeDateTime() {
+        updateDateTime();
+        Timeline t = new Timeline(new KeyFrame(Duration.seconds(60), e -> updateDateTime()));
+        t.setCycleCount(Animation.INDEFINITE);
+        t.play();
+    }
+
+    private void updateDateTime() {
+        lblDateTime.setText(LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm")));
+    }
+
+    private void loadDashboardData() {
+        txtTodayAppointments.setText("25");
+        txtAvailableDoctors.setText("12");
+        txtPendingPayments.setText("5");
+        lblStatus.setText("Dashboard data loaded successfully");
+    }
+
+    private void setupTableColumns() {}
+
     private void loadView(String fxmlPath, String viewName) {
         try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource(fxmlPath));
-            Parent view = loader.load();  // Changed from StackPane to Parent
+            Parent view = new FXMLLoader(getClass().getResource(fxmlPath)).load();
             contentArea.getChildren().setAll(view);
             lblStatus.setText("Viewing " + viewName);
         } catch (IOException e) {
-            System.out.println(e);
             showError("Failed to load " + viewName + " view: " + e.getMessage());
-
         }
     }
 
-    // Logout functionality
+    private void showError(String msg) {
+        new Alert(Alert.AlertType.ERROR, msg, ButtonType.OK).showAndWait();
+        lblStatus.setText("Error: " + msg);
+    }
     @FXML
     private void handleLogout() {
-        Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
-        alert.setTitle("Logout Confirmation");
-        alert.setHeaderText("Are you sure you want to logout?");
-        alert.setContentText("Any unsaved changes will be lost.");
-
-        Optional<ButtonType> result = alert.showAndWait();
-        if (result.isPresent() && result.get() == ButtonType.OK) {
-            performLogout();
-        }
+        System.out.println("logout");
     }
 
-    private void performLogout() {
-        try {
-            // Get the current stage from any scene component
-            Stage currentStage = (Stage) lblStatus.getScene().getWindow();
-
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/lk/dp/healthcare/healthcare/view/login.fxml"));
-            Parent root = loader.load();
-
-            Scene scene = new Scene(root);
-            currentStage.setScene(scene);
-            currentStage.setTitle("Healthcare Login");
-            currentStage.centerOnScreen();
-
-            System.out.println("User '" + currentUsername + "' logged out successfully");
-
-        } catch (IOException e) {
-            showErrorAlert("Logout Error", "Failed to load login screen: " + e.getMessage());
-            e.printStackTrace();
-        }
-    }
-    private void showErrorAlert(String title, String message) {
-        Alert alert = new Alert(Alert.AlertType.ERROR);
-        alert.setTitle(title);
-        alert.setHeaderText(null);
-        alert.setContentText(message);
-        alert.showAndWait();
-    }
-
-
-
-    // Error handling
-    private void showError(String message) {
-        Alert alert = new Alert(Alert.AlertType.ERROR);
-        alert.setTitle("Error");
-        alert.setHeaderText(null);
-        alert.setContentText(message);
-        alert.showAndWait();
-        lblStatus.setText("Error: " + message);
-    }
-
-    public String getCurrentUserRole() {
-        return currentUserRole;
-    }
-
-    public void setCurrentUserRole(String currentUserRole) {
-        this.currentUserRole = currentUserRole;
-    }
 }

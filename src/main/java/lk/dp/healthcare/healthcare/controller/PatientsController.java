@@ -17,6 +17,8 @@ import javafx.util.Callback;
 import lk.dp.healthcare.healthcare.controller.dialog_box.AddPatientDialogController;
 import lk.dp.healthcare.healthcare.model.Patient;
 
+import lk.dp.healthcare.healthcare.security.Permission;
+import lk.dp.healthcare.healthcare.security.SessionContext;
 import org.w3c.dom.Text;
 
 import java.io.IOException;
@@ -215,6 +217,11 @@ public class PatientsController {
 
     @FXML
     private void handleAddPatient() {
+
+        if (!SessionContext.has(Permission.GENERATE_REPORTS)) {
+            showError("Only users with report privileges can generate reports.");
+            return;
+        }
         try {
             // Load the dialog FXML
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/lk/dp/healthcare/healthcare/view/dialog-box/add-patient-dialog.fxml"));
@@ -306,5 +313,10 @@ public class PatientsController {
 
     private void handleViewHistory(Patient patient) {
         System.out.println("Viewing history for: " + patient.getFullName());
+    }
+
+    private void showError(String msg) {
+        new Alert(Alert.AlertType.ERROR, msg, ButtonType.OK).showAndWait();
+
     }
 }
