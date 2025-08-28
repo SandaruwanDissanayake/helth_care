@@ -5,13 +5,22 @@ import javafx.collections.ObservableList;
 import javafx.collections.transformation.FilteredList;
 import javafx.collections.transformation.SortedList;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
 import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.layout.HBox;
+import javafx.stage.Modality;
+import javafx.stage.Stage;
 import javafx.util.Callback;
+import lk.dp.healthcare.healthcare.controller.dialog_box.AddPatientDialogController;
 import lk.dp.healthcare.healthcare.model.Patient;
 
 import org.w3c.dom.Text;
+
+import java.io.IOException;
+import java.time.LocalDate;
 
 public class PatientsController {
 
@@ -110,13 +119,36 @@ public class PatientsController {
     }
 
     private void loadPatients() {
-        // TODO: Replace with actual data loading from database/service
         patientsList = FXCollections.observableArrayList(
-                new Patient("P001", "John Doe", "901234567V", "0771234567", 35, "Male", "Active"),
-                new Patient("P002", "Jane Smith", "902345678V", "0777654321", 28, "Female", "Active"),
-                new Patient("P003", "Mike Johnson", "903456789V", "0771122334", 45, "Male", "Inactive"),
-                new Patient("P004", "Sarah Wilson", "904567890V", "0772233445", 22, "Female", "New"),
-                new Patient("P005", "David Brown", "905678901V", "0773344556", 60, "Male", "Regular")
+                new Patient("P001", "John Doe", "901234567V",
+                        LocalDate.of(1988, 5, 14), 35, "Male", "0771234567",
+                        "john.doe@mail.com", "123 Main St, Colombo",
+                        "Mary Doe", "0779876543", "Wife",
+                        "O+", "Peanuts", "Diabetes", "Active"),
+
+                new Patient("P002", "Jane Smith", "902345678V",
+                        LocalDate.of(1995, 8, 22), 28, "Female", "0777654321",
+                        "jane.smith@mail.com", "45 Park Ave, Kandy",
+                        "Paul Smith", "0774567890", "Husband",
+                        "A+", "None", "Asthma", "Active"),
+
+                new Patient("P003", "Mike Johnson", "903456789V",
+                        LocalDate.of(1978, 3, 5), 45, "Male", "0771122334",
+                        "mike.johnson@mail.com", "78 High St, Galle",
+                        "Emma Johnson", "0776543210", "Daughter",
+                        "B+", "Penicillin", "Hypertension", "Inactive"),
+
+                new Patient("P004", "Sarah Wilson", "904567890V",
+                        LocalDate.of(2001, 12, 10), 22, "Female", "0772233445",
+                        "sarah.wilson@mail.com", "9 Lake Rd, Jaffna",
+                        "Tom Wilson", "0773334445", "Father",
+                        "AB+", "Seafood", "None", "New"),
+
+                new Patient("P005", "David Brown", "905678901V",
+                        LocalDate.of(1963, 7, 30), 60, "Male", "0773344556",
+                        "david.brown@mail.com", "34 Temple Ln, Matara",
+                        "Lisa Brown", "0778889990", "Wife",
+                        "O-", "None", "Arthritis", "Regular")
         );
 
         filteredPatients = new FilteredList<>(patientsList, p -> true);
@@ -124,6 +156,7 @@ public class PatientsController {
         sortedPatients.comparatorProperty().bind(tblPatients.comparatorProperty());
         tblPatients.setItems(sortedPatients);
     }
+
 
     private void setupSearchFilter() {
         txtSearch.textProperty().addListener((observable, oldValue, newValue) -> {
@@ -182,9 +215,56 @@ public class PatientsController {
 
     @FXML
     private void handleAddPatient() {
-        // Open add patient dialog
-        System.out.println("Add patient clicked");
-        // Implement dialog to add new patient
+        try {
+            // Load the dialog FXML
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/lk/dp/healthcare/healthcare/view/dialog-box/add-patient-dialog.fxml"));
+            Parent root = loader.load();
+
+            // Create the dialog stage
+            Stage dialogStage = new Stage();
+            dialogStage.setTitle("Add New Patient");
+            dialogStage.initModality(Modality.WINDOW_MODAL);
+            dialogStage.initOwner(tblPatients.getScene().getWindow());
+
+            Scene scene = new Scene(root);
+            dialogStage.setScene(scene);
+
+            // Set the controller reference
+            AddPatientDialogController controller = loader.getController();
+            controller.setDialogStage(dialogStage);
+
+            // Show the dialog and wait for response
+            dialogStage.showAndWait();
+
+            if (controller.isSaveClicked()) {
+                Patient newPatient = controller.getPatientData();
+                // Save the new patient to database
+                savePatient(newPatient);
+                // Refresh the table
+                loadPatients();
+
+                showAlert("Success", "Patient added successfully!");
+            }
+
+        } catch (IOException e) {
+            e.printStackTrace();
+            showAlert("Error", "Failed to load patient dialog: " + e.getMessage());
+        }
+    }
+
+    private void savePatient(Patient patient) {
+        // TODO: Implement actual save to database
+        System.out.println("Saving patient: " + patient.getFullName());
+        // Add to the observable list for immediate UI update
+        patientsList.add(patient);
+    }
+
+    private void showAlert(String title, String message) {
+        Alert alert = new Alert(Alert.AlertType.INFORMATION);
+        alert.setTitle(title);
+        alert.setHeaderText(null);
+        alert.setContentText(message);
+        alert.showAndWait();
     }
 
     @FXML
