@@ -10,6 +10,15 @@ import lk.dp.healthcare.healthcare.database.DatabaseConnection;
 import lk.dp.healthcare.healthcare.model.AuthUser;
 import lk.dp.healthcare.healthcare.security.Role;
 import lk.dp.healthcare.healthcare.security.SessionContext;
+import lk.dp.healthcare.healthcare.security.auth.AuthRequest;
+import lk.dp.healthcare.healthcare.security.auth.AuthResult;
+import lk.dp.healthcare.healthcare.security.chain.AuthHandler;
+import lk.dp.healthcare.healthcare.security.chain.RoleCheckHandler;
+import lk.dp.healthcare.healthcare.security.chain.UsernamePasswordHandler;
+import lk.dp.healthcare.healthcare.security.service.AuthenticationService;
+import lk.dp.healthcare.healthcare.security.service.BasicAuthenticationService;
+import lk.dp.healthcare.healthcare.security.service.EncryptionDecorator;
+import lk.dp.healthcare.healthcare.security.service.LoggingDecorator;
 
 import java.io.*;
 import java.sql.Connection;
@@ -47,50 +56,50 @@ public class LoginController {
             return;
         }
 
+        AuthHandler usernamePasswordHandler=new UsernamePasswordHandler();
+        AuthHandler roleHandler=new RoleCheckHandler();
+        usernamePasswordHandler.setNext(roleHandler);
 
+        AuthenticationService base = new BasicAuthenticationService(usernamePasswordHandler);
+        AuthenticationService authenticationService=new LoggingDecorator(new EncryptionDecorator(base));
 
-        String sql = "SELECT * FROM users WHERE email = ? AND password = ?";
+        AuthRequest request=new AuthRequest(username, password);
+        AuthResult result=authenticationService.authenticate(request);
 
-        try (Connection conn = DatabaseConnection.getConnection();
-             PreparedStatement stmt = conn.prepareStatement(sql)) {
+        if (result.isSuccess()){
+            System.out.println("Successfully logged in"+result.getUsername()+" "+Role.valueOf(result.getRole()));
+            navigateToDashboard(result.getUsername(),result.getRole());
+        }else{
+            System.out.println("Failed to log in");
+        }
 
-            stmt.setString(1, username);
-            stmt.setString(2, password);
-
-            ResultSet rs = stmt.executeQuery();
-
-            if (rs.next()) {
-                // Login successful
-                System.out.println("Login successful! Welcome " + rs.getString("email"));
-
-                String dbRole=rs.getString("role");
-                String dbEmail=rs.getString("email");
-                // TODO: redirect to dashboard scene
-                navigateToDashboard(dbEmail,dbRole);
-
-                //        if (authenticate(username, password)) {
-//            // Save credentials if "Remember me" is checked
-//            if (chkRemember.isSelected()) {
-//                saveCredentials(username, password);
+//        String sql = "SELECT * FROM users WHERE email = ? AND password = ?";
+//
+//        try (Connection conn = DatabaseConnection.getConnection();
+//             PreparedStatement stmt = conn.prepareStatement(sql)) {
+//
+//            stmt.setString(1, username);
+//            stmt.setString(2, password);
+//
+//            ResultSet rs = stmt.executeQuery();
+//
+//            if (rs.next()) {
+//                // Login successful
+//                System.out.println("Login successful! Welcome " + rs.getString("email"));
+//
+//                String dbRole=rs.getString("role");
+//                String dbEmail=rs.getString("email");
+//                // TODO: redirect to dashboard scene
+//                navigateToDashboard(dbEmail,dbRole);
+//
 //            } else {
-//                clearSavedCredentials();
+//                // Login failed
+//                System.out.println("Invalid username or password.");
 //            }
 //
-//            // Navigate to main dashboard with user data
-//            navigateToDashboard(username);
-//        } else {
-//            showError("Invalid username or password");
+//        } catch (SQLException e) {
+//            e.printStackTrace();
 //        }
-
-
-            } else {
-                // Login failed
-                System.out.println("Invalid username or password.");
-            }
-
-        } catch (SQLException e) {
-            e.printStackTrace();
-        }
 
     }
     private void navigateToDashboard(String username,String role) {
