@@ -5,14 +5,27 @@ import javafx.collections.ObservableList;
 import javafx.collections.transformation.FilteredList;
 import javafx.collections.transformation.SortedList;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
 import javafx.scene.chart.BarChart;
 import javafx.scene.chart.PieChart;
 import javafx.scene.chart.XYChart;
 import javafx.scene.control.*;
 import javafx.scene.layout.HBox;
+import javafx.stage.Modality;
+import javafx.stage.Stage;
+import lk.dp.healthcare.healthcare.biling.BillingSystem;
+import lk.dp.healthcare.healthcare.controller.dialog_box.AddBillingDialogController;
 import lk.dp.healthcare.healthcare.model.Payment;
+import lk.dp.healthcare.healthcare.security.Permission;
+import lk.dp.healthcare.healthcare.security.SessionContext;
 
+import java.io.IOException;
 import java.time.LocalDate;
+import java.util.Optional;
+
+
 
 public class PaymentsController {
 
@@ -167,7 +180,33 @@ public class PaymentsController {
         chartRevenueTrend.getData().add(series);
     }
 
-    @FXML private void handleNewPayment() { System.out.println("New payment clicked"); }
+    @FXML
+    private void handleNewPayment() {
+
+        if (!SessionContext.has(Permission.GENERATE_REPORTS)) {
+            showError("Only users with report privileges can generate reports.");
+            return;
+        }
+
+        try{
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/lk/dp/healthcare/healthcare/view/dialog-box/add-new-biling-record-dialog.fxml"));
+            Parent root = loader.load();
+
+            Stage dialogStage = new Stage();
+            dialogStage.setTitle("Add new Bill");
+
+            Scene scene = new Scene(root);
+            dialogStage.setScene(scene);
+
+            dialogStage.show();
+
+        }catch (IOException e) {
+            e.printStackTrace();
+            //showAlert("Error", "Failed to load patient dialog: " + e.getMessage());
+        }
+
+
+    }
     @FXML private void handleProcessBatch() { System.out.println("Process batch payments"); }
     @FXML private void handleSearch() { filterPayments(); }
     @FXML private void handleClearFilters() {
@@ -181,4 +220,9 @@ public class PaymentsController {
     @FXML private void handleRefresh() { loadPayments(); updateStatistics(); updateCharts(); }
     @FXML private void handleGenerateReport() { System.out.println("Generate payment report"); }
     @FXML private void handleExportExcel() { System.out.println("Export to Excel"); }
+
+    private void showError(String msg) {
+        new Alert(Alert.AlertType.ERROR, msg, ButtonType.OK).showAndWait();
+
+    }
 }

@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<?import javafx.collections.FXCollections?>
+<?import java.lang.String?>
+<GridPane xmlns="http://javafx.com/fxml" xmlns:fx="http://javafx.com/fxml/1"
+          fx:controller="lk.dp.healthcare.healthcare.controller.dialog_box.AddBillingDialogController"
+          hgap="10" vgap="10" style="-fx-padding: 20;">
+
+    <Text text="Add New Billing Record" style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-fill: #2c3e50;"
+          GridPane.columnSpan="2" GridPane.halignment="CENTER">
+        <GridPane.margin>
+            <Insets top="0" right="0" bottom="0" left="15"/>
+        </GridPane.margin>
+    </Text>
+
+    <!-- Billing Information Section -->
+    <Text text="Billing Information"
+          style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-fill: #3498db;"
+          GridPane.columnSpan="2"
+          GridPane.rowIndex="1">
+        <GridPane.margin>
+            <Insets top="0" right="10" bottom="0" left="5"/>
+        </GridPane.margin>
+    </Text>
+
+    <!-- Billing Type -->
+    <Label text="Billing Type:" style="-fx-font-weight: bold; -fx-text-fill: #2c3e50;" GridPane.rowIndex="2"/>
+    <ComboBox fx:id="cmbBillingType" style="-fx-pref-width: 250;" GridPane.rowIndex="2" GridPane.columnIndex="1">
+        <items>
+            <FXCollections fx:factory="observableArrayList">
+                <String fx:value="Direct Payment"/>
+                <String fx:value="Insurance"/>
+            </FXCollections>
+        </items>
+    </ComboBox>
+
+    <!-- Amount -->
+    <Label text="Amount ($):" style="-fx-font-weight: bold; -fx-text-fill: #2c3e50;" GridPane.rowIndex="3"/>
+    <TextField fx:id="txtAmount" promptText="0.00" style="-fx-pref-width: 250;" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+
+    <!-- Patient Information -->
+    <Label text="Patient Name:" style="-fx-font-weight: bold; -fx-text-fill: #2c3e50;" GridPane.rowIndex="4"/>
+    <TextField fx:id="txtPatientName" promptText="Patient Full Name" style="-fx-pref-width: 250;" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+
+    <!-- Service Information -->
+    <Label text="Service Type:" style="-fx-font-weight: bold; -fx-text-fill: #2c3e50;" GridPane.rowIndex="5"/>
+    <TextField fx:id="txtServiceType" promptText="Consultation, Treatment, etc." style="-fx-pref-width: 250;" GridPane.rowIndex="5" GridPane.columnIndex="1"/>
+
+    <!-- Doctor Information -->
+    <Label text="Doctor Name:" style="-fx-font-weight: bold; -fx-text-fill: #2c3e50;" GridPane.rowIndex="6"/>
+    <TextField fx:id="txtDoctorName" promptText="Doctor Full Name" style="-fx-pref-width: 250;" GridPane.rowIndex="6" GridPane.columnIndex="1"/>
+
+    <!-- Consultation Type -->
+    <Label text="Consultation Type:" style="-fx-font-weight: bold; -fx-text-fill: #2c3e50;" GridPane.rowIndex="7"/>
+    <ComboBox fx:id="cmbConsultationType" style="-fx-pref-width: 250;" GridPane.rowIndex="7" GridPane.columnIndex="1">
+        <items>
+            <FXCollections fx:factory="observableArrayList">
+                <String fx:value="General Consultation"/>
+                <String fx:value="Specialist"/>
+                <String fx:value="Follow-up"/>
+                <String fx:value="Emergency"/>
+                <String fx:value="Surgery"/>
+                <String fx:value="Lab Test"/>
+            </FXCollections>
+        </items>
+    </ComboBox>
+
+    <!-- Bill Date -->
+    <Label text="Bill Date:" style="-fx-font-weight: bold; -fx-text-fill: #2c3e50;" GridPane.rowIndex="8"/>
+    <DatePicker fx:id="dpBillDate" style="-fx-pref-width: 250;" GridPane.rowIndex="8" GridPane.columnIndex="1"/>
+
+    <!-- Insurance Information Section (Initially hidden) -->
+    <GridPane fx:id="gridInsurance" visible="false" managed="false" hgap="10" vgap="10"
+              GridPane.columnSpan="2" GridPane.rowIndex="9">
+
+        <Text text="Insurance Information"
+              style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-fill: #3498db;"
+              GridPane.columnSpan="2"
+              GridPane.rowIndex="0">
+            <GridPane.margin>
+                <Insets top="10" right="10" bottom="5" left="5"/>
+            </GridPane.margin>
+        </Text>
+
+        <!-- Insurance Provider -->
+        <Label text="Insurance Provider:" style="-fx-font-weight: bold; -fx-text-fill: #2c3e50;" GridPane.rowIndex="1"/>
+        <TextField fx:id="txtInsuranceProvider" promptText="Insurance Company" style="-fx-pref-width: 250;" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+        <!-- Policy Number -->
+        <Label text="Policy Number:" style="-fx-font-weight: bold; -fx-text-fill: #2c3e50;" GridPane.rowIndex="2"/>
+        <TextField fx:id="txtPolicyNumber" promptText="Policy Number" style="-fx-pref-width: 250;" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+        <!-- Coverage Amount -->
+        <Label text="Coverage Amount:" style="-fx-font-weight: bold; -fx-text-fill: #2c3e50;" GridPane.rowIndex="3"/>
+        <TextField fx:id="txtCoverageAmount" promptText="0.00" style="-fx-pref-width: 250;" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+
+    </GridPane>
+
+    <!-- Payment Status -->
+    <Label text="Payment Status:" style="-fx-font-weight: bold; -fx-text-fill: #2c3e50;" GridPane.rowIndex="10"/>
+    <ComboBox fx:id="cmbPaymentStatus" style="-fx-pref-width: 250;" GridPane.rowIndex="10" GridPane.columnIndex="1">
+        <items>
+            <FXCollections fx:factory="observableArrayList">
+                <String fx:value="Pending"/>
+                <String fx:value="Paid"/>
+                <String fx:value="Partially Paid"/>
+                <String fx:value="Insurance Claim"/>
+                <String fx:value="Rejected"/>
+            </FXCollections>
+        </items>
+    </ComboBox>
+
+    <!-- Notes -->
+    <Label text="Notes:" style="-fx-font-weight: bold; -fx-text-fill: #2c3e50;" GridPane.rowIndex="11"/>
+    <TextArea fx:id="txtNotes" promptText="Additional billing notes" style="-fx-pref-width: 250; -fx-pref-height: 60;"
+              GridPane.rowIndex="11" GridPane.columnIndex="1"/>
+
+    <!-- Buttons -->
+    <HBox spacing="10" alignment="CENTER_RIGHT"
+          GridPane.columnSpan="2"
+          GridPane.rowIndex="12"
+          GridPane.halignment="RIGHT">
+        <GridPane.margin>
+            <Insets top="20" right="15" bottom="0" left="0"/>
+        </GridPane.margin>
+
+        <Button text="Cancel"
+                style="-fx-background-color: #e74c3c; -fx-text-fill: white; -fx-padding: 8 15 8 15;"
+                onAction="#handleCancel"/>
+        <Button text="Save"
+                style="-fx-background-color: #2ecc71; -fx-text-fill: white; -fx-padding: 8 15 8 15;"
+                onAction="#handleSave"/>
+    </HBox>
+
+</GridPane>
