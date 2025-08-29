@@ -60,8 +60,8 @@ public class AppointmentsController {
 
     private void saveAppointment(Appointment appointment) {
         // TODO: Implement actual save to database
-        System.out.println("Saving appointment: " + appointment.getPatientName() +
-                " with " + appointment.getDoctorName() +
+        System.out.println("Saving appointment: " + appointment.getPatientEmail() +
+                " with " + appointment.getDoctorEmail() +
                 " on " + appointment.getAppointmentDate());
     }
 

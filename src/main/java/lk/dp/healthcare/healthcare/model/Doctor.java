@@ -27,6 +27,11 @@ public class Doctor {
         this.status = new SimpleStringProperty();
     }
 
+    public Doctor (String fullname){
+        this();
+        this.fullName.set(fullname);
+    }
+
     public Doctor(String doctorId, String fullName, String specialization, String contact,
                   String email, String qualifications, int experience,
                   String availability, double consultationFee, String status) {
@@ -41,6 +46,8 @@ public class Doctor {
         this.consultationFee = new SimpleDoubleProperty(consultationFee);
         this.status = new SimpleStringProperty(status);
     }
+
+
 
 
     // Property getters and standard getters/setters for all fields

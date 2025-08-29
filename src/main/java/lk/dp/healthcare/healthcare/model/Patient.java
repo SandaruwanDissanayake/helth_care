@@ -41,6 +41,11 @@ public class Patient {
         this.status = new SimpleStringProperty();
     }
 
+    public Patient(String fullname){
+        this();
+        this.fullName.setValue(fullname);
+    }
+
     public Patient(String patientId, String fullName, String nic, LocalDate dob, int age,
                    String gender, String phone, String email, String address,
                    String emergencyContactName, String emergencyContactPhone,

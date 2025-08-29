@@ -6,8 +6,8 @@ import java.time.LocalTime;
 
 public class Appointment {
     private final StringProperty appointmentId;
-    private final StringProperty patientName;
-    private final StringProperty doctorName;
+    private final StringProperty patientEmail;
+    private final StringProperty doctorEmail;
     private final ObjectProperty<LocalDate> appointmentDate;
     private final ObjectProperty<LocalTime> appointmentTime;
     private final StringProperty appointmentType;
@@ -16,8 +16,8 @@ public class Appointment {
 
     public Appointment() {
         this.appointmentId = new SimpleStringProperty();
-        this.patientName = new SimpleStringProperty();
-        this.doctorName = new SimpleStringProperty();
+        this.patientEmail = new SimpleStringProperty();
+        this.doctorEmail = new SimpleStringProperty();
         this.appointmentDate = new SimpleObjectProperty<>();
         this.appointmentTime = new SimpleObjectProperty<>();
         this.appointmentType = new SimpleStringProperty();
@@ -25,10 +25,12 @@ public class Appointment {
         this.status = new SimpleStringProperty();
     }
 
+
+
     // Property getters
     public StringProperty appointmentIdProperty() { return appointmentId; }
-    public StringProperty patientNameProperty() { return patientName; }
-    public StringProperty doctorNameProperty() { return doctorName; }
+    public StringProperty patientNameProperty() { return patientEmail; }
+    public StringProperty doctorNameProperty() { return doctorEmail; }
     public ObjectProperty<LocalDate> appointmentDateProperty() { return appointmentDate; }
     public ObjectProperty<LocalTime> appointmentTimeProperty() { return appointmentTime; }
     public StringProperty appointmentTypeProperty() { return appointmentType; }
@@ -39,11 +41,11 @@ public class Appointment {
     public String getAppointmentId() { return appointmentId.get(); }
     public void setAppointmentId(String appointmentId) { this.appointmentId.set(appointmentId); }
 
-    public String getPatientName() { return patientName.get(); }
-    public void setPatientName(String patientName) { this.patientName.set(patientName); }
+    public String getPatientEmail() { return patientEmail.get(); }
+    public void setPatientEmail(String patientName) { this.patientEmail.set(patientName); }
 
-    public String getDoctorName() { return doctorName.get(); }
-    public void setDoctorName(String doctorName) { this.doctorName.set(doctorName); }
+    public String getDoctorEmail() { return doctorEmail.get(); }
+    public void setDoctorEmail(String doctorName) { this.doctorEmail.set(doctorName); }
 
     public LocalDate getAppointmentDate() { return appointmentDate.get(); }
     public void setAppointmentDate(LocalDate appointmentDate) { this.appointmentDate.set(appointmentDate); }

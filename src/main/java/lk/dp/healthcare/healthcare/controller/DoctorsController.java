@@ -13,9 +13,13 @@ import javafx.stage.Modality;
 import javafx.stage.Stage;
 import javafx.util.Callback;
 import lk.dp.healthcare.healthcare.controller.dialog_box.AddDoctorDialogController;
+import lk.dp.healthcare.healthcare.database.DatabaseConnection;
 import lk.dp.healthcare.healthcare.model.Doctor;
+import lk.dp.healthcare.healthcare.util.PasswordUtils;
 
 import java.io.IOException;
+import java.sql.*;
+import java.util.UUID;
 
 public class DoctorsController {
 
@@ -152,11 +156,83 @@ public class DoctorsController {
     }
 
     private void saveDoctor(Doctor doctor) {
-        // TODO: Implement actual save to database
-        System.out.println("Saving doctor: " + doctor.getFullName() +
-                " (" + doctor.getSpecialization() + ")");
-        // Add to the observable list for immediate UI update
-        doctorsList.add(doctor);
+        Connection conn = null;
+        PreparedStatement userPs = null;
+        PreparedStatement doctorPs = null;
+
+        try {
+            conn = DatabaseConnection.getConnection();
+            conn.setAutoCommit(false); // Start transaction
+
+            String password="abc";
+
+            String hashPassword= PasswordUtils.hash(password);
+
+            // First insert into USEFS table
+            String userSql = "INSERT INTO users (email, password, role, fullname) VALUES (?, ?, ?, ?)";
+            userPs = conn.prepareStatement(userSql, Statement.RETURN_GENERATED_KEYS);
+            userPs.setString(1, doctor.getEmail());
+            userPs.setString(2, hashPassword); // Make sure to hash the password first!
+            userPs.setString(3, "doctor");
+            userPs.setString(4, doctor.getFullName());
+
+            int userRows = userPs.executeUpdate();
+
+            // Get the generated user ID
+            int userId = -1;
+            ResultSet rs = userPs.getGeneratedKeys();
+            if (rs.next()) {
+                userId = rs.getInt(1);
+            }
+
+            if (userId == -1) {
+                throw new SQLException("Failed to get user ID");
+            }
+
+            // Then insert into doctor_details table
+            String doctorSql = "INSERT INTO doctor_details (users_id, doctor_id, specialization, contact, email, quilfication, experience, availability, fee) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)";
+            doctorPs = conn.prepareStatement(doctorSql);
+            doctorPs.setInt(1, userId);
+            doctorPs.setString(2, doctor.getDoctorId());
+            doctorPs.setString(3, doctor.getSpecialization());
+            doctorPs.setString(4, doctor.getContact());
+            doctorPs.setString(5, doctor.getEmail());
+            doctorPs.setString(6, doctor.getQualifications());
+            doctorPs.setString(7, String.valueOf(doctor.getExperience()));
+            doctorPs.setString(8, doctor.getAvailability());
+            doctorPs.setString(9, String.valueOf(doctor.getConsultationFee()));
+
+            int doctorRows = doctorPs.executeUpdate();
+
+            conn.commit(); // Commit transaction
+            System.out.println("Doctor saved successfully: " + doctor.getFullName() + " (" + doctor.getSpecialization() + ")");
+
+            // Add to the observable list for immediate UI update
+            doctorsList.add(doctor);
+
+        } catch (SQLException e) {
+            try {
+                if (conn != null) {
+                    conn.rollback(); // Rollback if any error occurs
+                }
+            } catch (SQLException rollbackEx) {
+                System.out.println("Rollback failed: " + rollbackEx.getMessage());
+            }
+            System.out.println("Error saving doctor: " + e.getMessage());
+            e.printStackTrace();
+        } finally {
+            // Close resources
+            try {
+                if (userPs != null) userPs.close();
+                if (doctorPs != null) doctorPs.close();
+                if (conn != null) {
+                    conn.setAutoCommit(true); // Reset auto-commit
+                    conn.close();
+                }
+            } catch (SQLException e) {
+                System.out.println("Error closing resources: " + e.getMessage());
+            }
+        }
     }
 
     private void showAlert(String title, String message) {

@@ -3,6 +3,9 @@ package lk.dp.healthcare.healthcare.controller.dialog_box;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.stage.Stage;
+import lk.dp.healthcare.healthcare.appoinment.AppointmentController;
+import lk.dp.healthcare.healthcare.appoinment.ConcreteSchedulerMediator;
+import lk.dp.healthcare.healthcare.appoinment.SchedulerMediator;
 import lk.dp.healthcare.healthcare.model.Appointment;
 
 import java.time.LocalDate;
@@ -40,8 +43,8 @@ public class AppointmentDialogController {
 
     public Appointment getAppointmentData() {
         Appointment appointment = new Appointment();
-        appointment.setPatientName(cmbPatients.getValue());
-        appointment.setDoctorName(cmbDoctors.getValue());
+        appointment.setPatientEmail(cmbPatients.getValue());
+        appointment.setDoctorEmail(cmbDoctors.getValue());
         appointment.setAppointmentDate(dpAppointmentDate.getValue());
         appointment.setAppointmentTime(LocalTime.parse(cmbTimeSlots.getValue()));
         appointment.setAppointmentType(cmbAppointmentType.getValue());
@@ -122,10 +125,28 @@ public class AppointmentDialogController {
     @FXML
     private void handleSave() {
         if (validateInput()) {
+            SchedulerMediator appointmentScheduleMediator = new ConcreteSchedulerMediator();
+            AppointmentController controller = new AppointmentController(appointmentScheduleMediator);
+
+            // Get values from UI
+            String patientName = cmbPatients.getValue();
+            String doctorName = cmbDoctors.getValue();
+            LocalDate date = dpAppointmentDate.getValue();
+            LocalTime time = LocalTime.parse(cmbTimeSlots.getValue(), DateTimeFormatter.ofPattern("HH:mm"));
+
+            // Combine date + time into a single string (if AppointmentController expects String)
+            String dateTime = date.toString() + " " + time.toString();
+
+            System.out.println(dateTime + " " + time + " "+date);
+
+            // Call mediator through controller
+            controller.createAppointment(patientName, doctorName, date,time);
+
             saveClicked = true;
             dialogStage.close();
         }
     }
+
 
     @FXML
     private void handleCancel() {
