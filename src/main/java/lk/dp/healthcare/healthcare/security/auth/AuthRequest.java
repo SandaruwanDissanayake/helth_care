@@ -2,8 +2,8 @@ package lk.dp.healthcare.healthcare.security.auth;
 
 public final class AuthRequest {
     private final String username;
-    private final String password; // plaintext or hashed depending on decorator
-    private final String role;     // new field for role
+    private final String password;
+    private final String role;
 
     public AuthRequest(String username, String password) {
         this(username, password, null); // default role = null

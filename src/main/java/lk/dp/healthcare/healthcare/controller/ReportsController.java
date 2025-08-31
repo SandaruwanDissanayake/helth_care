@@ -3,14 +3,21 @@ package lk.dp.healthcare.healthcare.controller;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
 import javafx.scene.chart.BarChart;
 import javafx.scene.chart.LineChart;
 import javafx.scene.chart.XYChart;
 import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
+import javafx.stage.Stage;
 import lk.dp.healthcare.healthcare.model.ReportsData;
+import lk.dp.healthcare.healthcare.security.Permission;
+import lk.dp.healthcare.healthcare.security.SessionContext;
 
 
+import java.io.IOException;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 
@@ -118,30 +125,55 @@ public class ReportsController {
     }
 
     @FXML
-    private void handleGenerateReport() {
-        String reportType = cmbReportType.getValue();
-        LocalDate startDate = dpStartDate.getValue();
-        LocalDate endDate = dpEndDate.getValue();
-        String format = cmbFormat.getValue();
-
-        if (startDate == null || endDate == null) {
-            showAlert("Error", "Please select a valid date range.");
+    private void handleGeneratePatientReport() {
+        if (!SessionContext.has(Permission.GENERATE_REPORTS)) {
+            showError("Only users with report privileges can generate reports.");
             return;
         }
 
-        if (startDate.isAfter(endDate)) {
-            showAlert("Error", "Start date cannot be after end date.");
-            return;
+        try{
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/lk/dp/healthcare/healthcare/view/dialog-box/medical-report-dialog.fxml"));
+            Parent root = loader.load();
+
+            Stage dialogStage = new Stage();
+            dialogStage.setTitle("Add new Bill");
+
+            Scene scene = new Scene(root);
+            dialogStage.setScene(scene);
+
+            dialogStage.show();
+
+        }catch (IOException e) {
+            e.printStackTrace();
+            //showAlert("Error", "Failed to load patient dialog: " + e.getMessage());
         }
-
-        // Generate report based on selected parameters
-        generateReport(reportType, startDate, endDate, format);
-
-
-
-        showAlert("Success", String.format("Generated %s report for %s to %s in %s format.",
-                reportType, startDate, endDate, format));
     }
+
+//    @FXML
+//    private void handleGeneratePatientReport() {
+//        String reportType = cmbReportType.getValue();
+//        LocalDate startDate = dpStartDate.getValue();
+//        LocalDate endDate = dpEndDate.getValue();
+//        String format = cmbFormat.getValue();
+//
+//        if (startDate == null || endDate == null) {
+//            showAlert("Error", "Please select a valid date range.");
+//            return;
+//        }
+//
+//        if (startDate.isAfter(endDate)) {
+//            showAlert("Error", "Start date cannot be after end date.");
+//            return;
+//        }
+//
+//        // Generate report based on selected parameters
+//        generateReport(reportType, startDate, endDate, format);
+//
+//
+//
+//        showAlert("Success", String.format("Generated %s report for %s to %s in %s format.",
+//                reportType, startDate, endDate, format));
+//    }
 
     @FXML
     private void handleExportAll() {
@@ -218,5 +250,9 @@ public class ReportsController {
         alert.setHeaderText(null);
         alert.setContentText(message);
         alert.showAndWait();
+    }
+    private void showError(String msg) {
+        new Alert(Alert.AlertType.ERROR, msg, ButtonType.OK).showAndWait();
+
     }
 }

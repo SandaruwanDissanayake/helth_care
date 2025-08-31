@@ -8,7 +8,7 @@ import java.util.Set;
 public class StaffMember implements StaffComponent {
     private final String name;
     private final EnumSet<Permission> own = EnumSet.noneOf(Permission.class);
-    private StaffGroup parent; // optional, to compute inherited perms
+    private StaffGroup parent;
 
     public StaffMember(String name) { this.name = name; }
 

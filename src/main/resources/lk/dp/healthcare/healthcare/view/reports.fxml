@@ -16,9 +16,9 @@
     <HBox spacing="20" alignment="CENTER_LEFT">
         <Text text="Reports And Analytics" style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-fill: #2c3e50;"/>
         <Region HBox.hgrow="ALWAYS"/>
-        <Button text="Generate Report"
+        <Button text="Generate Patient Report"
                 style="-fx-background-color: #3498db; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 8 15 8 15;"
-                onAction="#handleGenerateReport"/>
+                onAction="#handleGeneratePatientReport"/>
         <Button text="Export All"
                 style="-fx-background-color: #2ecc71; -fx-text-fill: white; -fx-padding: 8 15 8 15;"
                 onAction="#handleExportAll"/>

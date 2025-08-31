@@ -13,14 +13,14 @@ import java.sql.SQLException;
 public class RoleCheckHandler extends AbstractAuthHandler {
     @Override
     public AuthResult handle(AuthRequest req) {
-        // Call next first
+
         AuthResult result = callNext(req);
         if (!result.isSuccess()) return result;
 
         String roleStr = result.getRole();
 
         if (roleStr == null) {
-            // Fetch from DB
+
             try (Connection conn = DatabaseConnection.getConnection()) {
                 PreparedStatement ps = conn.prepareStatement(
                         "SELECT role FROM users WHERE email = ?"
@@ -41,7 +41,7 @@ public class RoleCheckHandler extends AbstractAuthHandler {
 
         try {
             Role.valueOf(roleStr.toUpperCase());
-            return result; // valid role
+            return result;
         } catch (IllegalArgumentException ex) {
             return AuthResult.fail("Invalid role: " + roleStr);
         }

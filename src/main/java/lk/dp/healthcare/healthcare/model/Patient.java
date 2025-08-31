@@ -1,25 +1,30 @@
 package lk.dp.healthcare.healthcare.model;
 
 import javafx.beans.property.*;
+import lk.dp.healthcare.healthcare.medicalReport.MedicalData;
+import lk.dp.healthcare.healthcare.medicalReport.ReportVisitor;
+
 import java.time.LocalDate;
 
-public class Patient {
-    private final StringProperty patientId;
-    private final StringProperty fullName;
-    private final StringProperty nic;
-    private final ObjectProperty<LocalDate> dob;
-    private final IntegerProperty age;
-    private final StringProperty gender;
-    private final StringProperty phone;
-    private final StringProperty email;
-    private final StringProperty address;
-    private final StringProperty emergencyContactName;
-    private final StringProperty emergencyContactPhone;
-    private final StringProperty emergencyRelationship;
-    private final StringProperty bloodGroup;
-    private final StringProperty allergies;
-    private final StringProperty medicalHistory;
-    private final StringProperty status;
+public class Patient implements MedicalData {
+    private StringProperty patientId;
+    private StringProperty fullName;
+    private StringProperty nic;
+    private ObjectProperty<LocalDate> dob;
+    private IntegerProperty age;
+    private StringProperty gender;
+    private StringProperty phone;
+    private StringProperty email;
+    private StringProperty address;
+    private StringProperty emergencyContactName;
+    private StringProperty emergencyContactPhone;
+    private StringProperty emergencyRelationship;
+    private StringProperty bloodGroup;
+    private StringProperty allergies;
+    private StringProperty medicalHistory;
+    private StringProperty status;
+    private StringProperty diagnosis;
+
 
 
     public Patient() {
@@ -46,6 +51,10 @@ public class Patient {
         this.fullName.setValue(fullname);
     }
 
+    public Patient(String fullname, String diagnosis){
+        this.fullName=new SimpleStringProperty(fullname);
+        this.diagnosis=new SimpleStringProperty(diagnosis);
+    }
     public Patient(String patientId, String fullName, String nic, LocalDate dob, int age,
                    String gender, String phone, String email, String address,
                    String emergencyContactName, String emergencyContactPhone,
@@ -135,4 +144,21 @@ public class Patient {
     public StringProperty statusProperty() { return status; }
     public String getStatus() { return status.get(); }
     public void setStatus(String status) { this.status.set(status); }
+
+    public String getDiagnosis() {
+        return diagnosis.get();
+    }
+
+    public StringProperty diagnosisProperty() {
+        return diagnosis;
+    }
+
+    public void setDiagnosis(String diagnosis) {
+        this.diagnosis.set(diagnosis);
+    }
+
+    @Override
+    public void accept(ReportVisitor treatmentReport) {
+        treatmentReport.visit(this);
+    }
 }

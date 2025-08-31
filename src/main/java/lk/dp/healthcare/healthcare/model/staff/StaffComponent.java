@@ -7,10 +7,10 @@ import java.util.Set;
 public interface StaffComponent {
     String getName();
 
-    // permissions assigned directly to this node (group or member)
+
     Set<Permission> getOwnPermissions();
 
-    // composite ops (default = unsupported for leaves)
+
     default void add(StaffComponent c) {
         throw new UnsupportedOperationException();
     }

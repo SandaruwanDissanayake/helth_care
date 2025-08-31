@@ -15,8 +15,8 @@ public class AppointmentSystemTest {
         SchedulerMediator mediator = new ConcreteSchedulerMediator();
 
         // Create Patients
-        Patient patient1 = new Patient("P001");
-        Patient patient2 = new Patient("P002");
+//        Patient patient1 = new Patient("P001");
+//        Patient patient2 = new Patient("P002");
 
         // Create Doctors
         Doctor doctor1 = new Doctor("D001");
