@@ -19,9 +19,9 @@ public class AppointmentController {
 
         boolean success = mediator.bookAppointment(patientName, doctorName, date,time);
         if (success) {
-            System.out.println("✅ Appointment successfully created in controller.");
+            System.out.println("Appointment successfully created in controller.");
         } else {
-            System.out.println("❌ Failed to create appointment in controller.");
+            System.out.println("Failed to create appointment in controller.");
         }
     }
 }

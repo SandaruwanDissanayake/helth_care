@@ -19,22 +19,22 @@ import java.util.Optional;
 
 public class DashboardController {
 
-    // Header
+
     @FXML private Label lblDateTime;
     @FXML private Button btnLogout;
 
-    // Nav (add these fx:id in FXML)
+
     @FXML private Button navDashboard, navAppointments, navDoctors, navPatients, navPayments, navReports, navSettings;
 
-    // Content
+
     @FXML private StackPane contentArea;
     @FXML private VBox dashboardView;
 
-    // Dashboard stats
+
     @FXML private Text txtTodayAppointments, txtAvailableDoctors, txtPendingPayments;
     @FXML private TableView<?> tblRecentAppointments;
 
-    // Status
+
     @FXML private Label lblStatus;
 
     @FXML
@@ -42,11 +42,11 @@ public class DashboardController {
         initializeDateTime();
         loadDashboardData();
         setupTableColumns();
-        // If SessionContext was already set by LoginController, apply RBAC
+
         applyRbac();
     }
 
-    // Called by LoginController after successful login
+
     public void initializeUserData(String username, String role) {
         Role r = Role.valueOf(role.toUpperCase());
         SessionContext.init(username, r);
@@ -72,7 +72,7 @@ public class DashboardController {
         return true;
     }
 
-    // Navigation
+
     @FXML private void showDashboard() {
         if (!guard(Permission.VIEW_DASHBOARD)) return;
         contentArea.getChildren().setAll(dashboardView);

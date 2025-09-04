@@ -42,7 +42,7 @@ public class LoginController {
 
     @FXML
     public void initialize() {
-        // Load saved credentials if "Remember me" was checked previously
+
         loadSavedCredentials();
     }
 
@@ -111,7 +111,7 @@ public class LoginController {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/lk/dp/healthcare/healthcare/view/dashboard.fxml"));
             Parent root = loader.load();
 
-            // Get the dashboard controller and pass user data
+
             DashboardController dashboardController = loader.getController();
             dashboardController.initializeUserData(username,role);
 
@@ -142,15 +142,14 @@ public class LoginController {
 
     private boolean saveCredentials(String username, String password) {
         try {
-            // Save to Java Preferences (for simple storage)
+
             Preferences prefs = Preferences.userRoot().node(PREFS_NODE);
             prefs.putBoolean(REMEMBER_ME_KEY, true);
             prefs.put(USERNAME_KEY, username);
 
-            // For more secure storage, you could encrypt the password
-            // prefs.put(PASSWORD_KEY, encryptPassword(password));
 
-            // Alternatively, save to serialized file (less secure)
+
+
             AuthUser authUser = new AuthUser(generateUserId(), username, password);
             authUser.setRememberMe(true);
 
@@ -169,12 +168,12 @@ public class LoginController {
 
     private void clearSavedCredentials() {
         try {
-            // Clear preferences
+
             Preferences prefs = Preferences.userRoot().node(PREFS_NODE);
             prefs.remove(REMEMBER_ME_KEY);
             prefs.remove(USERNAME_KEY);
 
-            // Delete credentials file
+
             File file = new File(CREDENTIALS_FILE);
             if (file.exists()) {
                 file.delete();

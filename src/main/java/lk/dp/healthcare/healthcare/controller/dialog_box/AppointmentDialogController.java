@@ -34,10 +34,12 @@ public class AppointmentDialogController {
     }
 
     public void setDialogStage(Stage dialogStage) {
+
         this.dialogStage = dialogStage;
     }
 
     public boolean isSaveClicked() {
+
         return saveClicked;
     }
 
@@ -54,7 +56,7 @@ public class AppointmentDialogController {
     }
 
     private void loadPatients() {
-        // TODO: Load actual patients from database
+
         cmbPatients.getItems().addAll(
                 "John Doe (P001)",
                 "Jane Smith (P002)",
@@ -65,7 +67,7 @@ public class AppointmentDialogController {
     }
 
     private void loadDoctors() {
-        // TODO: Load actual doctors from database
+
         cmbDoctors.getItems().addAll(
                 "Dr. Smith (Cardiology)",
                 "Dr. Johnson (Neurology)",
@@ -76,7 +78,7 @@ public class AppointmentDialogController {
     }
 
     private void loadTimeSlots() {
-        // Generate time slots from 8 AM to 5 PM in 30-minute intervals
+
         DateTimeFormatter formatter = DateTimeFormatter.ofPattern("HH:mm");
         for (int hour = 8; hour <= 17; hour++) {
             for (int minute = 0; minute < 60; minute += 30) {
@@ -128,18 +130,18 @@ public class AppointmentDialogController {
             SchedulerMediator appointmentScheduleMediator = new ConcreteSchedulerMediator();
             AppointmentController controller = new AppointmentController(appointmentScheduleMediator);
 
-            // Get values from UI
+
             String patientName = cmbPatients.getValue();
             String doctorName = cmbDoctors.getValue();
             LocalDate date = dpAppointmentDate.getValue();
             LocalTime time = LocalTime.parse(cmbTimeSlots.getValue(), DateTimeFormatter.ofPattern("HH:mm"));
 
-            // Combine date + time into a single string (if AppointmentController expects String)
+
             String dateTime = date.toString() + " " + time.toString();
 
             System.out.println(dateTime + " " + time + " "+date);
 
-            // Call mediator through controller
+
             controller.createAppointment(patientName, doctorName, date,time);
 
             saveClicked = true;

@@ -1,6 +1,6 @@
 package lk.dp.healthcare.healthcare.biling;
 
-// ConsultationBillingSystem.java
+
 public class ConsultationBillingSystem extends BillingSystem {
     private String doctorName;
     private String consultationType;
@@ -32,8 +32,14 @@ public class ConsultationBillingSystem extends BillingSystem {
                 doctorName, consultationType, billDate, billing.getBillingType());
     }
 
-    // Getters
-    public String getDoctorName() { return doctorName; }
-    public String getConsultationType() { return consultationType; }
-    public String getBillDate() { return billDate; }
+
+    public String getDoctorName() {
+        return doctorName;
+    }
+    public String getConsultationType() {
+        return consultationType;
+    }
+    public String getBillDate() {
+        return billDate;
+    }
 }

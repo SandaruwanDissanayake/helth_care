@@ -177,14 +177,14 @@ public class ReportsController {
 
     @FXML
     private void handleExportAll() {
-        // Export all reports
+
         showAlert("Export", "All reports exported successfully.");
     }
 
     @FXML
     private void handleApplyFilters() {
-        // Apply filters and refresh data
-        loadSampleData(); // Replace with actual filtered data loading
+
+        loadSampleData();
         updateMetrics();
         updateCharts();
         showAlert("Filters Applied", "Report data filtered successfully.");
@@ -233,15 +233,11 @@ public class ReportsController {
     }
 
     private void generateReport(String reportType, LocalDate startDate, LocalDate endDate, String format) {
-        // TODO: Implement actual report generation logic
+
         System.out.printf("Generating %s report from %s to %s in %s format%n",
                 reportType, startDate, endDate, format);
 
-        // This would typically:
-        // 1. Query database for the specified date range
-        // 2. Process and format the data
-        // 3. Generate PDF/Excel/CSV file
-        // 4. Optionally save or download the report
+
     }
 
     private void showAlert(String title, String message) {

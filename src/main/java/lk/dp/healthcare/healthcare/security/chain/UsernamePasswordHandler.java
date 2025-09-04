@@ -22,17 +22,17 @@ public class UsernamePasswordHandler extends AbstractAuthHandler {
                 String storedHash = rs.getString("password");
                 String role = rs.getString("role");
 
-                // req.getPassword() should already be hashed if EncryptionDecorator applied
+
                 if (!storedHash.equals(req.getPassword())) {
                     return AuthResult.fail("Invalid credentials");
                 }
 
-                // ✅ Attach role immediately to AuthResult
+
                 AuthResult result = AuthResult.success(req.getUsername(), role);
 
-                // ✅ Pass enriched result to next handler
+
                 if (next != null) {
-                    return next.handle(req.withRole(role)); // optional: extend AuthRequest to carry role
+                    return next.handle(req.withRole(role));
                 }
 
                 return result;

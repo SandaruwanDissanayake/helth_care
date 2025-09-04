@@ -33,14 +33,10 @@ public class MedicalReportDialogController {
 
     @FXML
     public void initialize() {
-        // Initialize services
 
-
-        // Set default selection
         btnTreatmentReport.setSelected(true);
 
-        // Add listener to auto-generate report when fields change
-        //setupAutoGenerateListeners();
+
     }
 
     public void setDialogStage(Stage dialogStage) {
@@ -56,21 +52,21 @@ public class MedicalReportDialogController {
     }
 
     private void setupAutoGenerateListeners() {
-        // Listen to email changes
+
         txtEmail.textProperty().addListener((observable, oldValue, newValue) -> {
             if (!newValue.trim().isEmpty()) {
                 generateReport();
             }
         });
 
-        // Listen to appointment number changes
+
         txtAppointmentNumber.textProperty().addListener((observable, oldValue, newValue) -> {
             if (!txtEmail.getText().trim().isEmpty()) {
                 generateReport();
             }
         });
 
-        // Listen to report type changes
+
         tgReportType.selectedToggleProperty().addListener((observable, oldValue, newValue) -> {
             if (newValue != null && !txtEmail.getText().trim().isEmpty()) {
                 generateReport();
@@ -166,7 +162,7 @@ public class MedicalReportDialogController {
                 new FileChooser.ExtensionFilter("All Files", "*.*")
         );
 
-        // Set default file name
+
         String email = txtEmail.getText().trim();
         String reportType = (String) tgReportType.getSelectedToggle().getUserData();
         String defaultFileName = email + "_" + reportType.toLowerCase() + "_report.txt";

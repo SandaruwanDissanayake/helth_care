@@ -27,38 +27,86 @@ public class Appointment {
 
 
 
-    // Property getters
-    public StringProperty appointmentIdProperty() { return appointmentId; }
-    public StringProperty patientNameProperty() { return patientEmail; }
-    public StringProperty doctorNameProperty() { return doctorEmail; }
-    public ObjectProperty<LocalDate> appointmentDateProperty() { return appointmentDate; }
-    public ObjectProperty<LocalTime> appointmentTimeProperty() { return appointmentTime; }
-    public StringProperty appointmentTypeProperty() { return appointmentType; }
-    public StringProperty reasonProperty() { return reason; }
-    public StringProperty statusProperty() { return status; }
 
-    // Standard getters and setters
-    public String getAppointmentId() { return appointmentId.get(); }
-    public void setAppointmentId(String appointmentId) { this.appointmentId.set(appointmentId); }
+    public StringProperty appointmentIdProperty() {
+        return appointmentId;
+    }
+    public StringProperty patientNameProperty() {
+        return patientEmail;
+    }
+    public StringProperty doctorNameProperty() {
+        return doctorEmail;
+    }
+    public ObjectProperty<LocalDate> appointmentDateProperty() {
+        return appointmentDate;
+    }
+    public ObjectProperty<LocalTime> appointmentTimeProperty() {
+        return appointmentTime;
+    }
+    public StringProperty appointmentTypeProperty() {
+        return appointmentType;
+    }
+    public StringProperty reasonProperty() {
+        return reason;
+    }
+    public StringProperty statusProperty() {
+        return status;
+    }
 
-    public String getPatientEmail() { return patientEmail.get(); }
-    public void setPatientEmail(String patientName) { this.patientEmail.set(patientName); }
 
-    public String getDoctorEmail() { return doctorEmail.get(); }
-    public void setDoctorEmail(String doctorName) { this.doctorEmail.set(doctorName); }
+    public String getAppointmentId() {
+        return appointmentId.get();
+    }
+    public void setAppointmentId(String appointmentId) {
+        this.appointmentId.set(appointmentId);
+    }
 
-    public LocalDate getAppointmentDate() { return appointmentDate.get(); }
-    public void setAppointmentDate(LocalDate appointmentDate) { this.appointmentDate.set(appointmentDate); }
+    public String getPatientEmail() {
+        return patientEmail.get();
+    }
+    public void setPatientEmail(String patientName) {
+        this.patientEmail.set(patientName);
+    }
 
-    public LocalTime getAppointmentTime() { return appointmentTime.get(); }
-    public void setAppointmentTime(LocalTime appointmentTime) { this.appointmentTime.set(appointmentTime); }
+    public String getDoctorEmail() {
+        return doctorEmail.get();
+    }
+    public void setDoctorEmail(String doctorName) {
+        this.doctorEmail.set(doctorName);
+    }
 
-    public String getAppointmentType() { return appointmentType.get(); }
-    public void setAppointmentType(String appointmentType) { this.appointmentType.set(appointmentType); }
+    public LocalDate getAppointmentDate() {
+        return appointmentDate.get();
+    }
+    public void setAppointmentDate(LocalDate appointmentDate) {
+        this.appointmentDate.set(appointmentDate);
+    }
 
-    public String getReason() { return reason.get(); }
-    public void setReason(String reason) { this.reason.set(reason); }
+    public LocalTime getAppointmentTime() {
+        return appointmentTime.get();
+    }
+    public void setAppointmentTime(LocalTime appointmentTime) {
+        this.appointmentTime.set(appointmentTime);
+    }
 
-    public String getStatus() { return status.get(); }
-    public void setStatus(String status) { this.status.set(status); }
+    public String getAppointmentType() {
+        return appointmentType.get();
+    }
+    public void setAppointmentType(String appointmentType) {
+        this.appointmentType.set(appointmentType);
+    }
+
+    public String getReason() {
+        return reason.get();
+    }
+    public void setReason(String reason) {
+        this.reason.set(reason);
+    }
+
+    public String getStatus() {
+        return status.get();
+    }
+    public void setStatus(String status) {
+        this.status.set(status);
+    }
 }

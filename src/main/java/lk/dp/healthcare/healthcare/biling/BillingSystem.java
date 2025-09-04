@@ -1,6 +1,6 @@
 package lk.dp.healthcare.healthcare.biling;
 
-// BillingSystem.java
+
 public abstract class BillingSystem {
     protected Billing billing;
 

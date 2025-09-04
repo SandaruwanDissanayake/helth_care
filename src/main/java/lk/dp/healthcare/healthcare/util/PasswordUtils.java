@@ -19,7 +19,7 @@ public final class PasswordUtils {
     }
 
     public static void main(String[] args) {
-        String password= hash("abc");
+        String password= hash("abc123");
         System.out.println(password);
     }
 }

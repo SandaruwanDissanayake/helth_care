@@ -17,10 +17,20 @@ public class AuthUser implements Serializable {
         this.password = password;
     }
 
-    // Getters and setters
-    public String getUserId() { return userId; }
-    public String getUsername() { return username; }
-    public String getPassword() { return password; }
-    public boolean isRememberMe() { return rememberMe; }
-    public void setRememberMe(boolean rememberMe) { this.rememberMe = rememberMe; }
+
+    public String getUserId() {
+        return userId;
+    }
+    public String getUsername() {
+        return username;
+    }
+    public String getPassword() {
+        return password;
+    }
+    public boolean isRememberMe() {
+        return rememberMe;
+    }
+    public void setRememberMe(boolean rememberMe) {
+        this.rememberMe = rememberMe;
+    }
 }

@@ -14,12 +14,19 @@ public class Appointment {
         this.dateTime = dateTime;
     }
 
-    public Patient getPatient() { return patient; }
-    public Doctor getDoctor() { return doctor; }
-    public String getDateTime() { return dateTime; }
+    public Patient getPatient() {
+        return patient;
+    }
+    public Doctor getDoctor() {
+        return doctor;
+    }
+    public String getDateTime() {
+        return dateTime;
+    }
 
     @Override
     public String toString() {
+
         return patient.getFullName() + " with Dr. " + doctor.getFullName() + " at " + dateTime;
     }
 }

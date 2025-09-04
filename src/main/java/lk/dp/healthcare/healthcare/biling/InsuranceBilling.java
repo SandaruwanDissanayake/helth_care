@@ -1,6 +1,6 @@
 package lk.dp.healthcare.healthcare.biling;
 
-// InsuranceBilling.java
+
 public class InsuranceBilling implements Billing {
     private String insuranceProvider;
     private String policyNumber;
@@ -18,15 +18,20 @@ public class InsuranceBilling implements Billing {
         System.out.println("Processing insurance claim with " + insuranceProvider +
                 " (Policy: " + policyNumber + ") for " + patientName +
                 ". Amount: $" + amount);
-        // Actual insurance claim processing logic would go here
+
     }
 
     @Override
     public String getBillingType() {
+
         return "Insurance (" + insuranceProvider + ")";
     }
 
-    // Getters
-    public String getInsuranceProvider() { return insuranceProvider; }
-    public String getPolicyNumber() { return policyNumber; }
+
+    public String getInsuranceProvider() {
+        return insuranceProvider;
+    }
+    public String getPolicyNumber() {
+        return policyNumber;
+    }
 }

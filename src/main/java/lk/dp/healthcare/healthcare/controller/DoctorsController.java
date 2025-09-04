@@ -89,7 +89,7 @@ public class DoctorsController {
     }
 
     private void loadSpecializations() {
-        // Load specializations from database or hardcoded list
+
         ObservableList<String> specializations = FXCollections.observableArrayList(
                 "Cardiology", "Neurology", "Pediatrics", "Orthopedics", "General"
         );
@@ -97,7 +97,7 @@ public class DoctorsController {
     }
 
     private void loadDoctors() {
-        // TODO: Replace with actual data loading from database/service
+
         doctorsList = FXCollections.observableArrayList(
                 new Doctor("D001", "Dr. John Smith", "Cardiology", "0771234567",
                         "john.smith@hospital.com", "MBBS, MD", 15,
@@ -119,11 +119,11 @@ public class DoctorsController {
     @FXML
     private void handleAddDoctor() {
         try {
-            // Load the dialog FXML
+
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/lk/dp/healthcare/healthcare/view/dialog-box/add-doctor-dialog.fxml"));
             Parent root = loader.load();
 
-            // Create the dialog stage
+
             Stage dialogStage = new Stage();
             dialogStage.setTitle("Add New Doctor");
             dialogStage.initModality(Modality.WINDOW_MODAL);
@@ -132,18 +132,18 @@ public class DoctorsController {
             Scene scene = new Scene(root);
             dialogStage.setScene(scene);
 
-            // Set the controller reference
+
             AddDoctorDialogController controller = loader.getController();
             controller.setDialogStage(dialogStage);
 
-            // Show the dialog and wait for response
+
             dialogStage.showAndWait();
 
             if (controller.isSaveClicked()) {
                 Doctor newDoctor = controller.getDoctorData();
-                // Save the new doctor to database
+
                 saveDoctor(newDoctor);
-                // Refresh the table
+
                 loadDoctors();
 
                 showAlert("Success", "Doctor added successfully!");
@@ -168,7 +168,7 @@ public class DoctorsController {
 
             String hashPassword= PasswordUtils.hash(password);
 
-            // First insert into USEFS table
+
             String userSql = "INSERT INTO users (email, password, role, fullname) VALUES (?, ?, ?, ?)";
             userPs = conn.prepareStatement(userSql, Statement.RETURN_GENERATED_KEYS);
             userPs.setString(1, doctor.getEmail());
@@ -178,7 +178,7 @@ public class DoctorsController {
 
             int userRows = userPs.executeUpdate();
 
-            // Get the generated user ID
+
             int userId = -1;
             ResultSet rs = userPs.getGeneratedKeys();
             if (rs.next()) {
@@ -189,7 +189,7 @@ public class DoctorsController {
                 throw new SQLException("Failed to get user ID");
             }
 
-            // Then insert into doctor_details table
+
             String doctorSql = "INSERT INTO doctor_details (users_id, doctor_id, specialization, contact, email, quilfication, experience, availability, fee) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)";
             doctorPs = conn.prepareStatement(doctorSql);
             doctorPs.setInt(1, userId);
@@ -204,16 +204,16 @@ public class DoctorsController {
 
             int doctorRows = doctorPs.executeUpdate();
 
-            conn.commit(); // Commit transaction
+            conn.commit();
             System.out.println("Doctor saved successfully: " + doctor.getFullName() + " (" + doctor.getSpecialization() + ")");
 
-            // Add to the observable list for immediate UI update
+
             doctorsList.add(doctor);
 
         } catch (SQLException e) {
             try {
                 if (conn != null) {
-                    conn.rollback(); // Rollback if any error occurs
+                    conn.rollback();
                 }
             } catch (SQLException rollbackEx) {
                 System.out.println("Rollback failed: " + rollbackEx.getMessage());
@@ -221,12 +221,12 @@ public class DoctorsController {
             System.out.println("Error saving doctor: " + e.getMessage());
             e.printStackTrace();
         } finally {
-            // Close resources
+
             try {
                 if (userPs != null) userPs.close();
                 if (doctorPs != null) doctorPs.close();
                 if (conn != null) {
-                    conn.setAutoCommit(true); // Reset auto-commit
+                    conn.setAutoCommit(true);
                     conn.close();
                 }
             } catch (SQLException e) {
@@ -277,18 +277,18 @@ public class DoctorsController {
 
     @FXML
     private void handlePrint() {
-        // Implement print functionality
+
         System.out.println("Print doctor list");
     }
 
     @FXML
     private void handleExport() {
-        // Implement export functionality
+
         System.out.println("Export doctor data");
     }
 
     private void handleEdit(Doctor doctor) {
-        // Open edit dialog for selected doctor
+
         System.out.println("Editing doctor: " + doctor);
     }
 
@@ -302,7 +302,7 @@ public class DoctorsController {
             if (response == ButtonType.OK) {
                 doctorsList.remove(doctor);
                 System.out.println("Deleted doctor: " + doctor);
-                // TODO: Remove from database
+
             }
         });
     }

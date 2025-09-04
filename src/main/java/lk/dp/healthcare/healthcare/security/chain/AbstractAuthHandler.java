@@ -6,6 +6,7 @@ import lk.dp.healthcare.healthcare.security.auth.AuthResult;
 public abstract class AbstractAuthHandler implements AuthHandler {
     protected AuthHandler next;
     @Override public void setNext(AuthHandler next) {
+
         this.next = next;
     }
     protected AuthResult callNext(AuthRequest req) {

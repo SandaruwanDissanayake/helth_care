@@ -35,21 +35,21 @@ public class AddBillingDialogController {
 
     @FXML
     private void initialize() {
-        // Set current date as default
+
         dpBillDate.setValue(LocalDate.now());
 
-        // Set default values
+
         cmbBillingType.setValue("Direct Payment");
         cmbConsultationType.setValue("General Consultation");
         cmbPaymentStatus.setValue("Pending");
 
-        // Add listener for billing type changes
+
         cmbBillingType.valueProperty().addListener((obs, oldVal, newVal) -> {
             boolean isInsurance = "Insurance".equals(newVal);
             gridInsurance.setVisible(isInsurance);
             gridInsurance.setManaged(isInsurance);
 
-            // Update payment status based on billing type
+
             if (isInsurance) {
                 cmbPaymentStatus.setValue("Insurance Claim");
             } else {

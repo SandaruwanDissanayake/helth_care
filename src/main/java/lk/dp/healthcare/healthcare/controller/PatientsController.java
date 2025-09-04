@@ -180,18 +180,18 @@ public class PatientsController {
             String selectedStatus = cmbStatus.getValue();
             String selectedDoctor = cmbDoctor.getValue();
 
-            // Search filter
+
             boolean matchesSearch = searchTerm.isEmpty() ||
                     patient.getPatientId().toLowerCase().contains(searchTerm) ||
                     patient.getFullName().toLowerCase().contains(searchTerm) ||
                     patient.getNic().toLowerCase().contains(searchTerm) ||
                     patient.getPhone().toLowerCase().contains(searchTerm);
 
-            // Status filter
+
             boolean matchesStatus = selectedStatus == null || selectedStatus.equals("All") ||
                     selectedStatus.equals(patient.getStatus());
 
-            // Doctor filter (you'll need to implement this based on your data structure)
+
             boolean matchesDoctor = selectedDoctor == null || selectedDoctor.equals("All Doctors");
 
             return matchesSearch && matchesStatus && matchesDoctor;
@@ -223,11 +223,11 @@ public class PatientsController {
             return;
         }
         try {
-            // Load the dialog FXML
+
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/lk/dp/healthcare/healthcare/view/dialog-box/add-patient-dialog.fxml"));
             Parent root = loader.load();
 
-            // Create the dialog stage
+
             Stage dialogStage = new Stage();
             dialogStage.setTitle("Add New Patient");
             dialogStage.initModality(Modality.WINDOW_MODAL);
@@ -236,18 +236,18 @@ public class PatientsController {
             Scene scene = new Scene(root);
             dialogStage.setScene(scene);
 
-            // Set the controller reference
+
             AddPatientDialogController controller = loader.getController();
             controller.setDialogStage(dialogStage);
 
-            // Show the dialog and wait for response
+
             dialogStage.showAndWait();
 
             if (controller.isSaveClicked()) {
                 Patient newPatient = controller.getPatientData();
-                // Save the new patient to database
+
                 savePatient(newPatient);
-                // Refresh the table
+
                 loadPatients();
 
                 showAlert("Success", "Patient added successfully!");
@@ -260,9 +260,9 @@ public class PatientsController {
     }
 
     private void savePatient(Patient patient) {
-        // TODO: Implement actual save to database
+
         System.out.println("Saving patient: " + patient.getFullName());
-        // Add to the observable list for immediate UI update
+
         patientsList.add(patient);
     }
 

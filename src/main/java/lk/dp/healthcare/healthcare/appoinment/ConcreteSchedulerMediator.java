@@ -17,7 +17,7 @@ public class ConcreteSchedulerMediator implements SchedulerMediator {
 
     @Override
     public boolean bookAppointment(String patient, String doctor, LocalDate date, LocalTime time) {
-        // Debug: Check if patient and doctor have valid emails
+
 
 
         if (patient == null || doctor == null) {
@@ -30,13 +30,13 @@ public class ConcreteSchedulerMediator implements SchedulerMediator {
             return false;
         }
 
-        // Check for time slot conflict
+
         if (isTimeSlotOccupied(doctor, date, time)) {
             System.out.println("⚠ Doctor already has an appointment at this time!");
             return false;
         }
 
-        // Create and save appointment
+
         Appointment newAppointment = new Appointment();
         newAppointment.setPatientEmail(patient);
         newAppointment.setDoctorEmail(doctor);
@@ -50,7 +50,7 @@ public class ConcreteSchedulerMediator implements SchedulerMediator {
         System.out.println("Date: " + newAppointment.getAppointmentDate());
         System.out.println("Time: " + newAppointment.getAppointmentTime());
 
-        // Save to database
+
         if (saveAppointmentToDatabase(doctor,patient,date,time)) {
             appointments.add(newAppointment);
             System.out.println("✅ Appointment booked for " + patient +

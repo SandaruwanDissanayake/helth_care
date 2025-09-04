@@ -22,11 +22,11 @@ public class AppointmentsController {
     @FXML
     private void handleNewAppointment() {
         try {
-            // Load the dialog FXML
+
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/lk/dp/healthcare/healthcare/view/dialog-box/add-new-appoinment.fxml"));
             Parent root = loader.load();
 
-            // Create the dialog stage
+
             Stage dialogStage = new Stage();
             dialogStage.setTitle("New Appointment");
             dialogStage.initModality(Modality.WINDOW_MODAL);
@@ -35,18 +35,18 @@ public class AppointmentsController {
             Scene scene = new Scene(root);
             dialogStage.setScene(scene);
 
-            // Set the controller reference
+
             AppointmentDialogController controller = loader.getController();
             controller.setDialogStage(dialogStage);
 
-            // Show the dialog and wait for response
+
             dialogStage.showAndWait();
 
             if (controller.isSaveClicked()) {
                 Appointment newAppointment = controller.getAppointmentData();
-                // Save the new appointment to database
+
                 saveAppointment(newAppointment);
-                // Refresh the table
+
                 loadAppointments();
 
                 showAlert("Success", "Appointment created successfully!");
@@ -59,7 +59,7 @@ public class AppointmentsController {
     }
 
     private void saveAppointment(Appointment appointment) {
-        // TODO: Implement actual save to database
+
         System.out.println("Saving appointment: " + appointment.getPatientEmail() +
                 " with " + appointment.getDoctorEmail() +
                 " on " + appointment.getAppointmentDate());
@@ -73,7 +73,7 @@ public class AppointmentsController {
         alert.showAndWait();
     }
 
-    // For action buttons in table
+
     private Callback<TableColumn<Appointment, String>, TableCell<Appointment, String>> actionButtonFactory;
 
 
@@ -87,7 +87,7 @@ public class AppointmentsController {
 
 
     private void setupTable() {
-        // Configure table properties
+
         tblAppointments.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY);
     }
 
@@ -130,17 +130,17 @@ public class AppointmentsController {
     }
 
     private void loadAppointments() {
-        // TODO: Load appointments from your data source
-        // tblAppointments.setItems(yourObservableList);
+
+
     }
 
     private void handleEdit(Appointment appointment) {
-        // TODO: Implement edit functionality
+
         System.out.println("Editing appointment: " + appointment);
     }
 
     private void handleCancel(Appointment appointment) {
-        // TODO: Implement cancel functionality
+
         Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
         alert.setTitle("Confirm Cancellation");
         alert.setHeaderText("Cancel Appointment");
