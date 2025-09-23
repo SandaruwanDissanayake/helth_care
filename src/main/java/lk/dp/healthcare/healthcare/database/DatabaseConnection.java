@@ -6,7 +6,7 @@ import java.sql.DriverManager;
 public class DatabaseConnection {
     private static final String URL = "jdbc:mysql://localhost:3306/globemed_db";
     private static final String USER = "root";
-    private static final String PASSWORD = "";
+    private static final String PASSWORD = "DsDs21131%#";
 
     public static Connection getConnection() {
         Connection connection = null;

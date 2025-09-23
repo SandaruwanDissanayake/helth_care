@@ -3,7 +3,9 @@ package lk.dp.healthcare.healthcare.controller;
 import javafx.animation.*;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
+import javafx.scene.Node;
 import javafx.scene.Parent;
+import javafx.scene.Scene;
 import javafx.scene.control.*;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
@@ -12,6 +14,7 @@ import javafx.stage.Stage;
 import javafx.util.Duration;
 import lk.dp.healthcare.healthcare.security.*;
 
+import java.awt.event.ActionEvent;
 import java.io.IOException;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
@@ -71,6 +74,7 @@ public class DashboardController {
         }
         return true;
     }
+
 
 
     @FXML private void showDashboard() {
@@ -146,7 +150,21 @@ public class DashboardController {
     }
     @FXML
     private void handleLogout() {
-        System.out.println("logout");
+        try {
+           Stage currentStage= (Stage) btnLogout.getScene().getWindow();
+           FXMLLoader loader = new FXMLLoader(getClass().getResource("/lk/dp/healthcare/healthcare/view/login.fxml"));
+           Parent root = loader.load();
+
+           Scene scene = new Scene(root);
+           currentStage.setScene(scene);
+           currentStage.show();
+
+            System.out.println("Logged out successfully");
+
+        } catch (IOException e) {
+            e.printStackTrace();
+            System.out.println("Error loading login screen: " + e.getMessage());
+        }
     }
 
 }

@@ -5,6 +5,7 @@ module lk.dp.healthcare.healthcare {
     requires java.prefs;
     requires java.xml;
     requires java.sql;
+    requires java.desktop;
 
     opens lk.dp.healthcare.healthcare.model to javafx.base;
     opens lk.dp.healthcare.healthcare to javafx.fxml;

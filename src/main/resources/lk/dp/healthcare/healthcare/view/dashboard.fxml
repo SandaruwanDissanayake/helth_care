@@ -19,7 +19,7 @@
 
             <Label fx:id="lblDateTime" style="-fx-text-fill: white; -fx-font-size: 14px;"/>
 
-            <Button text="Logout" onAction="#handleLogout"
+            <Button text="Logout" fx:id="btnLogout" onAction="#handleLogout"
                     style="-fx-background-color: #e74c3c; -fx-text-fill: white; -fx-font-weight: bold;"/>
         </HBox>
     </top>
